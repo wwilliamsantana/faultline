@@ -76,3 +76,20 @@ CSP servida por HTTP, ausência de telemetria privada, watchdog forçado,
 memória sob repetições e limites antes de copiar saídas. A simulação não
 comprova isolamento de produção. Promises e relógio simulado ainda exigem
 ensaios próprios antes de desafios assíncronos.
+
+## BH-011 · protocolo de BUG-001
+
+O ensaio também empacota o controlador e o worker TypeScript. A execução
+recebe uma revisão e UUID próprios, código e entradas numéricas ordenadas.
+Somente o controlador conhece os valores esperados e os IDs dos casos.
+Cada caso tem um contexto novo. A resposta contém um número finito por
+posição ou null para exceção ou retorno inválido. Não há cópia de strings
+do convidado. Uma exceção interna do QuickJS, inclusive por memória,
+ainda pode aparecer como null. É necessário distingui-la antes de publicar.
+
+O controlador valida formato e cardinalidade, ignora respostas de outras
+revisões e encerra o worker ao cancelar ou atingir três segundos. O ensaio
+no Edge confirmou a divergência de 149,90, o timeout e os sete acertos da
+referência. Os testes unitários simulam mensagens inválidas, cancelamento,
+respostas atrasadas e expiração do limite externo. Ainda não há integração
+com a página do Next.js.

@@ -1,6 +1,16 @@
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const runner = await build({
+  entryPoints: ["src/features/execution/worker.ts"], bundle: true,
+  write: false, format: "esm", platform: "browser",
+});
+const client = await build({
+  entryPoints: ["src/features/execution/run.ts"], bundle: true,
+  write: false, globalName: "client", platform: "browser",
+});
 
 const bundle = await build({
   entryPoints: ["tests/isolation/worker.mjs"],
@@ -16,6 +26,10 @@ try {
   page.on("pageerror", error => console.error(error.message));
   await page.route("**/*", route => {
     const url = route.request().url();
+    if (url === "https://runner.test/run.js") return route.fulfill({
+      contentType: "text/javascript", body: runner.outputFiles[0].text,
+      headers: { "Content-Security-Policy": "default-src 'none'; script-src 'wasm-unsafe-eval'" },
+    });
     if (url === "https://runner.test/worker.js") return route.fulfill({
       contentType: "text/javascript", body: bundle.outputFiles[0].text,
       headers: { "Content-Security-Policy": "default-src 'none'; script-src 'wasm-unsafe-eval'; connect-src 'none'" },
@@ -67,6 +81,21 @@ try {
   await probe("String(['fetch','XMLHttpRequest','WebSocket','document','localStorage','postMessage','process','require','importScripts'].every(k => !(k in globalThis)))", "true");
   await probe("import data from 'https://example.invalid/module.js'", "error");
   await probe("'recovered'", "recovered");
+  await page.evaluate(client.outputFiles[0].text + "\nglobalThis.client = client; void 0;");
+  const item = JSON.parse(await readFile("src/content/challenges/bug-001.json", "utf8"));
+  const reference = await readFile("tests/fixtures/bug-001.js.txt", "utf8");
+  for (const [code, status] of [
+    [item.files[0].content, "failed"], ["while(true){}", "timeout"],
+    [reference, "passed"],
+  ]) {
+    const result = await page.evaluate(({ code, tests }) =>
+      globalThis.client.runDiscount(code, tests, 1,
+        () => new Worker("/run.js", { type: "module" }), new AbortController().signal),
+      { code, tests: item.tests });
+    console.log(result.status, result.cases?.length);
+    assert.equal(result.status, status);
+    if (status === "failed") assert.equal(result.cases[0].actual, 149.9);
+  }
   assert.deepEqual(requests, []);
 } finally {
   await browser.close();
