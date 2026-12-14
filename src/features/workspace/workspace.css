@@ -1,3 +1,8 @@
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.split summary { cursor: pointer; padding-block: 12px; }
+.split details { border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.split strong[data-pass=true] { color: var(--success); }
+.split strong[data-pass=false] { color: var(--error); }
 .work { min-height: 100dvh; }
 .work header, .work nav { display: flex; align-items: center; gap: var(--gap); padding: 16px 5%; border-bottom: 1px solid var(--border); }
 .work header a { font-weight: 750; text-decoration: none; font-size: 20px; }

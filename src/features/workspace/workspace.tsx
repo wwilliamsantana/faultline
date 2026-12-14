@@ -28,7 +28,9 @@ export default function Workspace({ item }: { item: Challenge }) {
     setDrafts(previous => ({ ...previous, [item.entrypoint]: value }));
   }, [item.entrypoint]);
 
-  async function run() {
+  const [submitted, setSubmitted] = useState(false);
+  async function run(submit: boolean) {
+    setSubmitted(submit);
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -61,12 +63,26 @@ export default function Workspace({ item }: { item: Challenge }) {
       <section>
         <h2>{item.entrypoint}{code !== initial && " · Modified"}</h2>
         <Editor initial={initial} onChange={edit} />
-        <Button primary onClick={run} disabled={result === "running"}>Run tests</Button>
+        <div className="actions">
+          <Button onClick={() => run(false)} disabled={result === "running"}>Run tests</Button>
+          <Button primary onClick={() => run(true)} disabled={result === "running"}>Submit solution</Button>
+        </div>
         <div role="status">
           {!result ? "Ready to test" : result === "running" ? "Running…" :
             "cases" in result ? result.cases.filter(c => c.passed).length + " / " + result.cases.length + " passed" :
-            result.status + " · Check the local runner and try again."}
+            result.status === "timeout" ? "Time limit reached. Check for loops or an unavailable runner." :
+            "Execution error. Check the local runner and try again."}
         </div>
+        {result && result !== "running" && "cases" in result && <>
+          {submitted && result.status === "passed" && <aside className="panel">
+            <h2>Root cause</h2><p>{item.explanation}</p>
+          </aside>}
+          {result.cases.map((c, i) => <details key={c.id} open={!c.passed}>
+            <summary><strong data-pass={c.passed}>{c.passed ? "Pass" : "Fail"}</strong>
+              {" · "}{item.tests[i].title}</summary>
+            <p>Input {item.tests[i].args.join(", ")} · Expected {c.expected} · Received {c.actual ?? "no valid number"}</p>
+          </details>)}
+        </>}
       </section>
     </div>
   </main>;

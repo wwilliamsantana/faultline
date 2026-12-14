@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 test("investigate the discount incident", async ({ page }) => {
   await page.goto("/");
@@ -8,6 +9,7 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByLabel("Ticket width")).toHaveValue("41");
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByRole("status")).toContainText("3 / 7 passed");
+  await expect(page.getByText(/Received 149.9/)).toBeVisible();
   await page.locator(".monaco-editor").first().click();
   await page.keyboard.press("Control+a");
   await page.keyboard.insertText("function applyDiscount(x){return 0;}");
@@ -15,6 +17,15 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByText(/Modified/)).toBeVisible();
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.locator(".split [role=status]").last()).toContainText("1 / 7 passed");
+  await page.locator(".monaco-editor").first().click();
+  await page.keyboard.press("Control+a");
+  const reference = await readFile("tests/fixtures/bug-001.js.txt", "utf8");
+  await page.keyboard.insertText(reference.replace(/\s+/g, " "));
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("7 / 7 passed")).toBeVisible();
+  await expect(page.getByText("Root cause", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Submit solution" }).click();
+  await expect(page.getByText("Root cause", { exact: true })).toBeVisible();
   await page.setViewportSize({ width: 320, height: 700 });
   await page.getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.getByText("checkout.js")).toBeVisible();
