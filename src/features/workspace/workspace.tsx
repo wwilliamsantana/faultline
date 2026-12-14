@@ -14,6 +14,7 @@ type Result = Awaited<ReturnType<typeof runDiscount>>;
 export default function Workspace({ item }: { item: Challenge }) {
   const [tab, setTab] = useState("Ticket");
   const [size, setSize] = useState(40);
+  const [hints, setHints] = useState(0);
   const [result, setResult] = useState<Result | "running" | null>(null);
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
@@ -59,6 +60,13 @@ export default function Workspace({ item }: { item: Challenge }) {
         <h2>Observed</h2><p>{item.actualBehavior}</p>
         <h2>Checkout logs</h2>
         <pre>{item.logs.join("\n")}</pre>
+        <h2>Hints · {hints} / {item.hints.length}</h2>
+        <ol aria-live="polite">
+          {item.hints.slice(0, hints).map((hint, index) => <li key={index}>{hint}</li>)}
+        </ol>
+        <Button disabled={hints >= item.hints.length} onClick={() => setHints(n => n + 1)}>
+          {hints >= item.hints.length ? "All hints shown" : "Show next hint"}
+        </Button>
       </article>
       <section>
         <h2>{item.entrypoint}{code !== initial && " · Modified"}</h2>

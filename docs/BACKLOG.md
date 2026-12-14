@@ -15,7 +15,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | BH-008 | DONE | BH-007 | Carregar Monaco no cliente, editar JavaScript e tratar erro de carregamento. |
 | BH-009 | DONE | BH-008 | Manter rascunho em memória por arquivo e invalidar resultado ao editar, inclusive durante execução. |
 | BH-012 | DONE | BH-009, BH-011 | Mostrar resultados por caso e distinguir timeout de falha. Submissão reexecuta a suíte e só revela a explicação após sucesso atual. |
-| BH-013 | TODO | BH-007 | Revelar uma dica por ação e sinalizar o fim da sequência. |
+| BH-013 | DONE | BH-007 | Revelar uma dica por ação e sinalizar o fim da sequência. |
 | BH-014 | TODO | BH-009, BH-012 | Cancelar preserva alterações. Confirmar restaura arquivos e descarta resultados pendentes. |
 | BH-006 | TODO | BH-005, BH-007 | Combinar filtros de dificuldade e categoria, limpar filtros, tratar lista vazia e abrir o incidente correto. |
 | BH-004 | TODO | BH-006 | Acessar catálogo e BUG-001 pela página inicial sem cadastro. |

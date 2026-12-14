@@ -31,6 +31,11 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByText("checkout.js")).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole("button", { name: "Ticket" }).click();
+  for (let i = 1; i <= 3; i++) {
+    await page.getByText("Show next hint").click();
+    await expect(page.locator("article li")).toHaveCount(i);
+  }
+  await expect(page.getByText("All hints shown")).toBeDisabled();
   await expect(page.getByText(/checkout #814/)).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
 });
