@@ -17,3 +17,8 @@ amostra dos estilos dos controles no Edge ou Chromium. Em 320 e 1440 px,
 testar Tab, salto de botão desabilitado e texto longo. O menor contraste de
 texto medido nos dois fundos é 5,16:1. A verificação não cobre todas as telas
 ou tecnologias assistivas.
+
+O workspace usa um controle de largura acessível pelas setas e alterna
+entre Ticket e Code até 760 px. Logs quebram linhas mantendo os valores.
+O E2E cobre 320 px no Edge. Teclado virtual, toque e barras do navegador
+em celular físico continuam sem verificação.

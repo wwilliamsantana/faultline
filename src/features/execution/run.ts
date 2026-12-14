@@ -16,7 +16,8 @@ type Result = {
 } | { status: "timeout" | "execution-error" | "cancelled" };
 
 export function runDiscount(code: string, tests: Challenge["tests"], revision: number,
-  createWorker: () => Worker, signal: AbortSignal): Promise<Result> {
+  createWorker: () => Worker | ReturnType<typeof import("./local").localRunner>,
+  signal: AbortSignal): Promise<Result> {
   const inputs = tests.map(t => t.args[0]);
   if (signal.aborted) return Promise.resolve({ status: "cancelled" });
   if (code.length > 16384 || !tests.length || tests.length > 32 ||
@@ -27,7 +28,7 @@ export function runDiscount(code: string, tests: Challenge["tests"], revision: n
 
   return new Promise(resolve => {
     const id = crypto.randomUUID();
-    let worker: Worker;
+    let worker: ReturnType<typeof createWorker>;
     let done = false;
     const cancel = () => finish({ status: "cancelled" });
     const timer = setTimeout(() => finish({ status: "timeout" }), 3000);
@@ -44,7 +45,7 @@ export function runDiscount(code: string, tests: Challenge["tests"], revision: n
       worker = createWorker();
       signal.addEventListener("abort", cancel, { once: true });
       worker.onerror = worker.onmessageerror = error;
-      worker.onmessage = event => {
+      worker.onmessage = (event: MessageEvent) => {
         if (done) return;
         const parsed = response.safeParse(event.data);
         if (!parsed.success) return error();

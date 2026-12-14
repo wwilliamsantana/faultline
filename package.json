@@ -6,6 +6,8 @@
     "node": "24.x"
   },
   "scripts": {
+    "test:e2e": "playwright test",
+    "runner": "node scripts/runner.mjs",
     "test:isolation": "node tests/isolation/probe.mjs",
     "dev": "next dev",
     "build": "next build",

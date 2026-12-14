@@ -92,4 +92,15 @@ revisões e encerra o worker ao cancelar ou atingir três segundos. O ensaio
 no Edge confirmou a divergência de 149,90, o timeout e os sete acertos da
 referência. Os testes unitários simulam mensagens inválidas, cancelamento,
 respostas atrasadas e expiração do limite externo. Ainda não há integração
-com a página do Next.js.
+com a página do Next.js nesta etapa.
+
+## BH-007 · integração local
+
+O Next.js em localhost:3000 cria um iframe de 127.0.0.1:4317 por tentativa.
+O servidor de loopback só entrega três recursos estáticos e rejeita outros
+hosts. A ponte valida origem e janela pai e aceita um canal dedicado.
+O código trafega em memória pelo canal até o worker. O servidor HTTP não
+recebe o código. O sandbox permite scripts e origem própria para carregar
+o worker entre recursos do executor. Manter as duas origens distintas.
+O navegador deve permitir ambas as origens locais. O teste E2E confirmou a
+execução inicial no Edge. Ainda falta revisar a implantação pública.

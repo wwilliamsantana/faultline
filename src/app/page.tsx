@@ -13,6 +13,7 @@ export default function Home() {
           <summary className="action">Incident brief</summary>
           <p>{incident.description}</p>
         </details>
+        <a className="action primary" href={`/challenges/${incident.slug}`}>Open incident →</a>
       </section>
     </main>
   );

@@ -7,7 +7,9 @@ Learn to debug by investigating realistic software incidents.
 Use Node.js 24 and npm. Run `npm ci` from the repository root, then
 `npm run dev` and open http://localhost:3000. No credentials are needed.
 
-The current home page is a placeholder for verifying the App Router.
+In a second terminal run `npm run runner`. Open the first incident from
+http://localhost:3000. The local runner uses a separate origin on
+127.0.0.1:4317. Restart it after changing the worker. Public execution is disabled.
 
 ## Project documentation
 
@@ -25,3 +27,6 @@ Run `npm run check` to run these steps in order:
 - `npm run build` creates the production build.
 
 After building, run `npm start` to serve the production build locally.
+Alternatively stop both local servers and run `npm run test:e2e` after building.
+Playwright starts both services for the test. Use Edge on Windows or install
+Playwright Chromium elsewhere. Run `npm run test:isolation` for the VM probes.
