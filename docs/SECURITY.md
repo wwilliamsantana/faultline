@@ -1,8 +1,8 @@
 # Segurança · requisitos para a BH-010
 
-Não há executor implementado. Este plano define o que a prova de conceito
-deve demonstrar antes da integração. O modelo de ameaças e as medições
-continuam pendentes.
+Há um protótipo exclusivo de testes em `tests/isolation`. A aplicação não
+executa código. Os resultados abaixo autorizam apenas a continuação dos
+ensaios locais com funções síncronas.
 
 ## Fronteiras de confiança
 
@@ -37,3 +37,42 @@ O relatório deve indicar quais limites o runtime consegue impor.
 Sem evidência de controle dos riscos essenciais, manter a execução pública
 desativada. Falha de infraestrutura não reprova a solução do estudante.
 Revalidar as políticas no ambiente de destino antes da abertura ao público.
+
+## BH-010 · ensaio local de 14/12/2026
+
+Executar `npm run test:isolation` com Edge no Windows ou Chromium do
+Playwright em outros sistemas. Playwright 1.66 intercepta a origem fictícia
+runner.test. O esbuild empacota QuickJS 0.32.0 com WASM embutido em memória.
+Cada tentativa cria um worker de módulo, um contexto sem APIs injetadas
+e um canal próprio. A CSP do worker nega conexões e só libera a compilação
+WASM. A página de teste permite workers da própria origem.
+
+Consideramos um participante que controla integralmente o texto de entrada,
+pode provocar exaustão de recursos e pode tentar modificar o resultado.
+O controlador e os casos esperados ficam fora da VM. Quem controla o próprio
+navegador pode alterar a interface. Falhas no navegador, no runtime ou na
+cadeia de dependências permanecem riscos residuais.
+
+| Ensaio | Observado no Edge 159.0.4402.55 |
+| --- | --- |
+| Loop com interrupção após 200 ms de avaliação | Timeout em 635 ms totais. O limite externo de 3 s inclui a inicialização. |
+| Cancelamento solicitado após 10 ms | Encerramento em 112 ms totais. |
+| Heap QuickJS de 8 MiB e pilha de 256 KiB | Pedido de ArrayBuffer de 16 MiB falhou. |
+| Entrada de 16.385 unidades UTF-16 ou 33 casos | Rejeição antes do worker. Tetos de 16.384 e 32. |
+| Saída de 4.097 unidades UTF-16 | Erro explícito acima de 4.096. Marcação curta exibida como texto. |
+| Globais de rede, DOM, host e importação estática | Globais sondadas ausentes, importação rejeitada, zero pedidos inesperados. |
+| Nova tentativa após os erros | Resposta correta em 93 ms. |
+
+Tempos de uma rodada por relógio de parede, incluindo criação do worker.
+O limite de heap exclui o navegador, a memória linear WASM e a cópia de
+saída no host. O teste verifica recuperação funcional, sem medir retenção
+de memória. O instalador bloqueou o postinstall do esbuild. O binário
+opcional instalado funcionou sem liberar scripts.
+
+**Decisão técnica** · Prosseguir com QuickJS em testes locais na BH-011.
+Validar então IDs, revisões e mensagens inválidas no protocolo real.
+Antes de liberar a interface, validar origem separada, remetente e canal,
+CSP servida por HTTP, ausência de telemetria privada, watchdog forçado,
+memória sob repetições e limites antes de copiar saídas. A simulação não
+comprova isolamento de produção. Promises e relógio simulado ainda exigem
+ensaios próprios antes de desafios assíncronos.
