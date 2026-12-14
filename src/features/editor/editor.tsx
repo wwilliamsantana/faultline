@@ -1,9 +1,13 @@
 "use client";
 
+import { useLanguage } from "../../i18n/language";
 import { useEffect, useRef, useState } from "react";
 import type { editor } from "monaco-editor/editor/editor.api";
 
 export function Editor({ initial, onChange }: { initial: string; onChange: (code: string) => void }) {
+  const { t } = useLanguage();
+  const label = t("JavaScript editor", "Editor de JavaScript");
+  const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const [state, setState] = useState("loading");
   useEffect(() => {
@@ -24,6 +28,7 @@ export function Editor({ initial, onChange }: { initial: string; onChange: (code
         fontSize: 16, lineNumbersMinChars: 3, tabSize: 2, wordWrap: "on",
         tabFocusMode: true, padding: { top: 16 },
       });
+      editorRef.current = instance;
       instance.onDidChangeModelContent(() => onChange(instance!.getValue()));
       setState("ready");
     }
@@ -31,17 +36,21 @@ export function Editor({ initial, onChange }: { initial: string; onChange: (code
     return () => {
       disposed = true;
       const model = instance?.getModel();
+      editorRef.current = null;
       instance?.dispose();
       model?.dispose();
     };
   }, [initial, onChange]);
+  useEffect(() => {
+    editorRef.current?.updateOptions({ ariaLabel: label });
+  }, [label, state]);
   if (state === "error") return <>
-    <p role="alert">Editor unavailable. Using plain text.</p>
-    <textarea aria-label="JavaScript editor" defaultValue={initial}
+    <p role="alert">{t("Editor unavailable. Using plain text.", "Editor indisponível. Usando texto simples.")}</p>
+    <textarea aria-label={label} defaultValue={initial}
       onChange={e => onChange(e.target.value)} />
   </>;
   return <>
-    {state === "loading" && <p>Loading editor…</p>}
+    {state === "loading" && <p>{t("Loading editor…", "Carregando editor…")}</p>}
     <div className="editor" ref={host} />
   </>;
 }

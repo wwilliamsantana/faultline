@@ -1,0 +1,31 @@
+import { expect, test } from "@playwright/test";
+
+test("switch language without losing filters, edits or results", async ({ page }) => {
+  await page.goto("/");
+  const pt = page.getByRole("button", { name: "Português do Brasil" });
+  const en = page.getByRole("button", { name: "English" });
+  await pt.press("Enter");
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await page.reload();
+  await page.getByText(/Catálogo de incidentes/).click();
+  await page.getByLabel("Categoria").selectOption("Arithmetic");
+  await en.click();
+  await expect(page.getByLabel("Category")).toHaveValue("Arithmetic");
+  await pt.click();
+  await page.getByText("O desconto que sumiu").click();
+  await page.getByText("Mostrar próxima dica").click();
+  await page.locator(".monaco-editor").first().click();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.insertText("function applyDiscount(x){return 0;}");
+  await page.getByText("Executar testes").click();
+  await expect(page.getByText("1 / 7 passaram")).toBeVisible();
+  await en.click();
+  await expect(page.getByText("1 / 7 passed")).toBeVisible();
+  await expect(page.getByText(/Modified/)).toBeVisible();
+  await expect(page.locator("article li")).toHaveCount(1);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await pt.click();
+  await page.getByRole("button", { name: "Código", exact: true }).click();
+  await expect(page.getByText("1 / 7 passaram")).toBeVisible();
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
+});

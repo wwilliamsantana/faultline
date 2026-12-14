@@ -22,3 +22,6 @@ O workspace usa um controle de largura acessível pelas setas e alterna
 entre Ticket e Code até 760 px. Logs quebram linhas mantendo os valores.
 O E2E cobre 320 px no Edge. Teclado virtual, toque e barras do navegador
 em celular físico continuam sem verificação.
+
+O seletor EN / PT-BR aparece no cabeçalho das três telas. Os dois botões
+indicam a opção ativa com aria-pressed e aceitam ativação pelo teclado.

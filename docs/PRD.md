@@ -28,8 +28,12 @@ A execução será validada nas BH-010 e BH-011.
 A página inicial oferece acesso direto ao primeiro incidente e ao catálogo.
 O catálogo reúne dez incidentes autorais com filtros por dificuldade e categoria.
 Cada ticket tem empresa fictícia, severidade, estimativa, evidências, dicas,
-testes e explicação. A interface em inglês oferece Monaco, painéis ajustáveis
+testes e explicação. A interface em inglês e português do Brasil oferece Monaco, painéis ajustáveis
 no desktop e abas em telas estreitas, com foco visível e navegação por teclado.
+
+O seletor EN / PT-BR usa inglês por padrão e salva a escolha neste navegador.
+A troca preserva os filtros, o rascunho, as dicas abertas e o resultado atual.
+Código, identificadores e logs técnicos mantêm a forma original.
 
 A publicação depende de testes E2E, revisão de acessibilidade e segurança,
 autorização de deploy e validação do ambiente publicado. Ver [backlog](BACKLOG.md).

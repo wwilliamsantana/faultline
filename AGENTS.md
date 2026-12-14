@@ -28,7 +28,7 @@ Ao concluir cada etapa ou evolução do projeto, executar as verificações pert
 
 Não iniciar a próxima tarefa automaticamente. Não fazer push, deploy, migrações destrutivas, mudanças de licença ou contratação de serviços sem autorização. Não apagar alterações preexistentes. Não inventar resultados, métricas ou funcionalidades.
 
-O responsável pelo projeto decide produto e prioridades; o agente auxilia como engenheiro de software. Explicar decisões de forma didática, sem ocultar complexidade importante. Código e textos da interface em inglês; comunicação com o responsável em português.
+O responsável pelo projeto decide produto e prioridades. O agente auxilia como engenheiro de software. Explicar decisões de forma didática, sem ocultar complexidade importante. Manter o código em inglês e a comunicação com o responsável em português. Oferecer os textos da interface e dos desafios em inglês e português do Brasil pelo seletor EN / PT-BR.
 
 ## 3. Escopo do MVP v0.1.0
 

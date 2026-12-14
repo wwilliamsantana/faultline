@@ -50,3 +50,18 @@ a { color: inherit; }
 .action:disabled { cursor: not-allowed; background: var(--surface); color: var(--muted); border-color: var(--border); }
 .label { font: 600 13px/1.5 var(--mono); color: var(--accent); letter-spacing: .05em; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(16px, 4vw, 32px); }
+.catalog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.home header a { margin-left: auto; }
+.work header { flex-wrap: wrap; }
+.language { display: inline-flex; border-radius: 10px; border: 1px solid var(--control); padding: 3px; background: var(--bg); }
+.language button { min-height: 38px; min-width: 44px; padding-inline: 10px; font: 600 13px var(--mono); color: var(--muted); border: none; border-radius: 6px; background: transparent; cursor: pointer; touch-action: manipulation; }
+.language button[aria-pressed=true] { color: var(--bg); background: var(--accent); }
+.language button:focus-visible { outline-offset: 1px; outline-color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .language button[aria-pressed=false]:hover { color: var(--text); background: var(--surface); }
+}
+@media (max-width: 580px) {
+  .home header a { order: 1; width: 100%; }
+  .work header .label { order: 1; }
+  .work .language { margin-left: auto; }
+}
