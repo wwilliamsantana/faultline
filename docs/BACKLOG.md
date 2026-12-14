@@ -13,7 +13,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | BH-003 | DONE | BH-002 | Centralizar tokens, verificar contraste AA, foco, teclado e estados dos controles. |
 | BH-007 | DONE | BH-003, BH-011 | Abrir BUG-001 por slug, consultar ticket e logs e executar a versão inicial. Verificar painéis ajustáveis e abas em tela estreita. |
 | BH-008 | DONE | BH-007 | Carregar Monaco no cliente, editar JavaScript e tratar erro de carregamento. |
-| BH-009 | TODO | BH-008 | Manter rascunho em memória por arquivo e invalidar resultado ao editar, inclusive durante execução. |
+| BH-009 | DONE | BH-008 | Manter rascunho em memória por arquivo e invalidar resultado ao editar, inclusive durante execução. |
 | BH-012 | TODO | BH-009, BH-011 | Mostrar resultados por caso e distinguir timeout de falha. Submissão reexecuta a suíte e só revela a explicação após sucesso atual. |
 | BH-013 | TODO | BH-007 | Revelar uma dica por ação e sinalizar o fim da sequência. |
 | BH-014 | TODO | BH-009, BH-012 | Cancelar preserva alterações. Confirmar restaura arquivos e descarta resultados pendentes. |

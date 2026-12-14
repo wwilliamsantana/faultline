@@ -11,6 +11,8 @@ test("investigate the discount incident", async ({ page }) => {
   await page.locator(".monaco-editor").first().click();
   await page.keyboard.press("Control+a");
   await page.keyboard.insertText("function applyDiscount(x){return 0;}");
+  await expect(page.getByText("Ready to test")).toBeVisible();
+  await expect(page.getByText(/Modified/)).toBeVisible();
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.locator(".split [role=status]").last()).toContainText("1 / 7 passed");
   await page.setViewportSize({ width: 320, height: 700 });

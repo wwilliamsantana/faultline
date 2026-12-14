@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Challenge } from "../challenges/schema";
 import { runDiscount } from "../execution/run";
 import { localRunner } from "../execution/local";
@@ -18,14 +18,22 @@ export default function Workspace({ item }: { item: Challenge }) {
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
   const initial = item.files.find(f => f.path === item.entrypoint)!.content;
-  const [code, setCode] = useState(initial);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const revision = useRef(0);
+  const code = drafts[item.entrypoint] ?? initial;
+  const edit = useCallback((value: string) => {
+    active.current?.abort();
+    revision.current++;
+    setResult(null);
+    setDrafts(previous => ({ ...previous, [item.entrypoint]: value }));
+  }, [item.entrypoint]);
 
   async function run() {
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
     setResult("running");
-    const next = await runDiscount(code, item.tests, 0, localRunner, controller.signal);
+    const next = await runDiscount(code, item.tests, revision.current, localRunner, controller.signal);
     if (!controller.signal.aborted) setResult(next);
   }
 
@@ -51,8 +59,8 @@ export default function Workspace({ item }: { item: Challenge }) {
         <pre>{item.logs.join("\n")}</pre>
       </article>
       <section>
-        <h2>{item.entrypoint}</h2>
-        <Editor initial={initial} onChange={setCode} />
+        <h2>{item.entrypoint}{code !== initial && " · Modified"}</h2>
+        <Editor initial={initial} onChange={edit} />
         <Button primary onClick={run} disabled={result === "running"}>Run tests</Button>
         <div role="status">
           {!result ? "Ready to test" : result === "running" ? "Running…" :
