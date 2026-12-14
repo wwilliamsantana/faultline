@@ -1,0 +1,91 @@
+{
+  "id": "BUG-001",
+  "slug": "the-missing-discount",
+  "title": "The Missing Discount",
+  "company": "Aster Supply",
+  "category": "Arithmetic",
+  "severity": "high",
+  "difficulty": "easy",
+  "estimatedMinutes": 10,
+  "language": "javascript",
+  "description": "Support received a receipt for $149.90 on a $150 order during our spring sale. Investigate the checkout calculation.",
+  "expectedBehavior": "applyDiscount receives a non-negative USD amount with up to two decimal places. Orders strictly above $100 get 10% off. Return the total in dollars rounded to the nearest cent, rounding half cents up. Leave smaller orders and exactly $100 unchanged.",
+  "actualBehavior": "The promotion triggers but both affected customers save only ten cents.",
+  "files": [
+    {
+      "path": "checkout.js",
+      "editable": true,
+      "content": "function applyDiscount(total) {\n  if (total <= 100) return total;\n  return total - 0.10;\n}"
+    }
+  ],
+  "entrypoint": "checkout.js",
+  "logs": [
+    "checkout #814 subtotal=100.00 eligible=false charged=100.00",
+    "checkout #815 subtotal=150.00 eligible=true charged=149.90",
+    "checkout #816 subtotal=250.00 eligible=true charged=249.90"
+  ],
+  "hints": [
+    "Compare the savings on orders #815 and #816.",
+    "Which part of the calculation should depend on the order amount?",
+    "Work in whole cents. Keep 90% of the eligible subtotal and round once before converting back to dollars."
+  ],
+  "tests": [
+    {
+      "id": "discount-1",
+      "title": "Applies the advertised rate",
+      "args": [
+        150
+      ],
+      "expected": 135
+    },
+    {
+      "id": "discount-2",
+      "title": "Keeps small orders unchanged",
+      "args": [
+        80
+      ],
+      "expected": 80
+    },
+    {
+      "id": "discount-3",
+      "title": "Excludes the threshold",
+      "args": [
+        100
+      ],
+      "expected": 100
+    },
+    {
+      "id": "discount-4",
+      "title": "Includes the first eligible cent",
+      "args": [
+        100.01
+      ],
+      "expected": 90.01
+    },
+    {
+      "id": "discount-5",
+      "title": "Rounds half a cent up",
+      "args": [
+        100.05
+      ],
+      "expected": 90.05
+    },
+    {
+      "id": "discount-6",
+      "title": "Scales savings with the subtotal",
+      "args": [
+        250
+      ],
+      "expected": 225
+    },
+    {
+      "id": "discount-7",
+      "title": "Handles an empty order",
+      "args": [
+        0
+      ],
+      "expected": 0
+    }
+  ],
+  "explanation": "Checkout subtracted a fixed $0.10 instead of a percentage of the subtotal. Keep the strict threshold and round the discounted amount in cents. Testing two different eligible totals catches a fixed deduction."
+}

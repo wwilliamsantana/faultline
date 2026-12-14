@@ -7,7 +7,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | --- | --- | --- | --- |
 | BH-001 | DONE | Node 24 e npm | App Router inicializado, lockfile e instruções locais disponíveis, lint, tipos, teste e build aprovados. |
 | BH-002 | DONE | BH-001 | Escopo, arquitetura, requisitos de segurança, decisão de execução e critérios das próximas entregas documentados e interligados. |
-| BH-005 | TODO | BH-002 | Validar o contrato da seção 7, rejeitar IDs duplicados e entrada inexistente. BUG-001 inclui ticket, logs, dicas e casos declarativos 150→135, 80→80, 100→100 e um caso logo acima do limite. |
+| BH-005 | DONE | BH-002 | Validar o contrato da seção 7, rejeitar IDs duplicados e entrada inexistente. BUG-001 inclui ticket, logs, dicas e casos declarativos 150→135, 80→80, 100→100 e um caso logo acima do limite. |
 | BH-010 | TODO | BH-005 | Documentar ameaças e executar os [ensaios de isolamento](SECURITY.md). Registrar limites medidos, riscos e decisão sobre viabilidade. |
 | BH-011 | TODO | BH-010 aprovada | Validar mensagens e casos. Código inicial falha no desconto, referência passa em todos. Testar timeout, cancelamento e resposta tardia. |
 | BH-003 | TODO | BH-002 | Centralizar tokens, verificar contraste AA, foco, teclado e estados dos controles. |

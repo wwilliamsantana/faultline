@@ -1,0 +1,5 @@
+function applyDiscount(total) {
+  if (total <= 100) return total;
+  const cents = Math.round(total * 100);
+  return Math.round(cents * 9 / 10) / 100;
+}
