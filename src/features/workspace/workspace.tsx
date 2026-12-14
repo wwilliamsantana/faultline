@@ -6,6 +6,7 @@ import type { Challenge } from "../challenges/schema";
 import { runDiscount } from "../execution/run";
 import { localRunner } from "../execution/local";
 import { Button } from "../../components/ui/button";
+import { Editor } from "../editor/editor";
 import "./workspace.css";
 
 type Result = Awaited<ReturnType<typeof runDiscount>>;
@@ -16,7 +17,8 @@ export default function Workspace({ item }: { item: Challenge }) {
   const [result, setResult] = useState<Result | "running" | null>(null);
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
-  const code = item.files.find(f => f.path === item.entrypoint)!.content;
+  const initial = item.files.find(f => f.path === item.entrypoint)!.content;
+  const [code, setCode] = useState(initial);
 
   async function run() {
     active.current?.abort();
@@ -50,7 +52,7 @@ export default function Workspace({ item }: { item: Challenge }) {
       </article>
       <section>
         <h2>{item.entrypoint}</h2>
-        <pre>{code}</pre>
+        <Editor initial={initial} onChange={setCode} />
         <Button primary onClick={run} disabled={result === "running"}>Run tests</Button>
         <div role="status">
           {!result ? "Ready to test" : result === "running" ? "Running…" :

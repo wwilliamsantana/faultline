@@ -12,7 +12,8 @@
 .split h2 { font-size: 16px; margin-bottom: 8px; }
 .split article h2, .split article small + p { margin-top: 24px; }
 .split pre { white-space: pre-wrap; background: var(--bg); padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); font: 14px/1.8 var(--mono); }
-.split section pre { min-height: 260px; font-size: 16px; }
+.split .editor, .split textarea { width: 100%; height: clamp(260px, 38dvh, 540px); border: 1px solid var(--control); margin-bottom: var(--gap); font-size: 16px; }
+.editor:focus-within { outline: 2px solid var(--accent); }
 .split [role=status] { margin-top: 24px; border-top: 1px solid var(--border); padding-block: 16px; font-family: var(--mono); }
 @media (max-width: 760px) {
   .work nav { display: flex; }
