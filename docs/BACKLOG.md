@@ -10,7 +10,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | BH-005 | DONE | BH-002 | Validar o contrato da seção 7, rejeitar IDs duplicados e entrada inexistente. BUG-001 inclui ticket, logs, dicas e casos declarativos 150→135, 80→80, 100→100 e um caso logo acima do limite. |
 | BH-010 | DONE | BH-005 | Documentar ameaças e executar os [ensaios de isolamento](SECURITY.md). Registrar limites medidos, riscos e decisão sobre viabilidade. |
 | BH-011 | DONE | BH-010 aprovada | Validar mensagens e casos. Código inicial falha no desconto, referência passa em todos. Testar timeout, cancelamento e resposta tardia. |
-| BH-003 | TODO | BH-002 | Centralizar tokens, verificar contraste AA, foco, teclado e estados dos controles. |
+| BH-003 | DONE | BH-002 | Centralizar tokens, verificar contraste AA, foco, teclado e estados dos controles. |
 | BH-007 | TODO | BH-003, BH-011 | Abrir BUG-001 por slug, consultar ticket e logs e executar a versão inicial. Verificar painéis ajustáveis e abas em tela estreita. |
 | BH-008 | TODO | BH-007 | Carregar Monaco no cliente, editar JavaScript e tratar erro de carregamento. |
 | BH-009 | TODO | BH-008 | Manter rascunho em memória por arquivo e invalidar resultado ao editar, inclusive durante execução. |
