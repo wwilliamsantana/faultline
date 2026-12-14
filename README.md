@@ -9,6 +9,12 @@ Use Node.js 24 and npm. Run `npm ci` from the repository root, then
 
 The current home page is a placeholder for verifying the App Router.
 
+## Project documentation
+
+- [Product requirements](docs/PRD.md) and [architecture](docs/ARCHITECTURE.md)
+- [Execution security requirements](docs/SECURITY.md)
+- [Backlog](docs/BACKLOG.md) and [current status](docs/STATUS.md)
+
 ## Verification
 
 Run `npm run check` to run these steps in order:
