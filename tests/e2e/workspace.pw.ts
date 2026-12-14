@@ -26,6 +26,15 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByText("Root cause", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Submit solution" }).click();
   await expect(page.getByText("Root cause", { exact: true })).toBeVisible();
+  page.once("dialog", dialog => dialog.dismiss());
+  await page.getByText("Reset code").click();
+  await expect(page.getByText(/Modified/)).toBeVisible();
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByText("Reset code").click();
+  await expect(page.getByText(/Modified/)).toHaveCount(0);
+  await expect(page.getByText("Root cause", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Run tests" }).click();
+  await expect(page.getByText("3 / 7 passed")).toBeVisible();
   await page.setViewportSize({ width: 320, height: 700 });
   await page.getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.getByText("checkout.js")).toBeVisible();

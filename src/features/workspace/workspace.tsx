@@ -15,6 +15,7 @@ export default function Workspace({ item }: { item: Challenge }) {
   const [tab, setTab] = useState("Ticket");
   const [size, setSize] = useState(40);
   const [hints, setHints] = useState(0);
+  const [generation, setGeneration] = useState(0);
   const [result, setResult] = useState<Result | "running" | null>(null);
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
@@ -70,10 +71,15 @@ export default function Workspace({ item }: { item: Challenge }) {
       </article>
       <section>
         <h2>{item.entrypoint}{code !== initial && " · Modified"}</h2>
-        <Editor initial={initial} onChange={edit} />
+        <Editor key={generation} initial={initial} onChange={edit} />
         <div className="actions">
           <Button onClick={() => run(false)} disabled={result === "running"}>Run tests</Button>
           <Button primary onClick={() => run(true)} disabled={result === "running"}>Submit solution</Button>
+          <Button onClick={() => {
+            if (code !== initial && !window.confirm("Discard your edits and restore the original code?")) return;
+            edit(initial);
+            setGeneration(n => n + 1);
+          }}>Reset code</Button>
         </div>
         <div role="status">
           {!result ? "Ready to test" : result === "running" ? "Running…" :
