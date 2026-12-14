@@ -1,8 +1,8 @@
 # Segurança · requisitos para a BH-010
 
-Há um protótipo exclusivo de testes em `tests/isolation`. A aplicação não
-executa código. Os resultados abaixo autorizam apenas a continuação dos
-ensaios locais com funções síncronas.
+O protótipo em `tests/isolation` deu origem ao executor local da BH-007.
+A BH-015 acrescentou argumentos JSON e Promises locais com limites descritos
+no [guia de autoria](CHALLENGE_GUIDE.md). A execução pública segue bloqueada.
 
 ## Fronteiras de confiança
 

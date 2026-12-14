@@ -16,6 +16,7 @@ http://localhost:3000. The local runner uses a separate origin on
 - [Product requirements](docs/PRD.md) and [architecture](docs/ARCHITECTURE.md)
 - [Execution security requirements](docs/SECURITY.md)
 - [Backlog](docs/BACKLOG.md) and [current status](docs/STATUS.md)
+- [Challenge authoring](docs/CHALLENGE_GUIDE.md) and [design system](docs/DESIGN_SYSTEM.md)
 
 ## Verification
 

@@ -20,7 +20,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | BH-006 | DONE | BH-005, BH-007 | Combinar filtros de dificuldade e categoria, limpar filtros, tratar lista vazia e abrir o incidente correto. |
 | BH-004 | DONE | BH-006 | Acessar catálogo e BUG-001 pela página inicial sem cadastro. |
 | BH-015 | DONE | BH-011, BH-006 | Validar dez incidentes autorais. Para cada um, comprovar falha inicial e sucesso da referência em casos normais, limites e regressões. |
-| BH-019 | TODO | BH-004, BH-012, BH-013, BH-014, BH-015 | CI executa verificações sem segredos. Cobrir fluxo do PRD em E2E, acessibilidade e regressões de isolamento. |
+| BH-019 | BLOCKED | BH-004, BH-012, BH-013, BH-014, BH-015 | CI executa verificações sem segredos. Cobrir fluxo do PRD em E2E, acessibilidade e regressões de isolamento. |
 | BH-020 | TODO | BH-019, autorização | Validar deploy, políticas de isolamento e fluxo principal no destino. Registrar limitações. |
 
 ## P1 · após validação do fluxo principal

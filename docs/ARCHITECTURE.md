@@ -1,8 +1,8 @@
 # Arquitetura do Faultline
 
-Hoje o App Router serve uma página provisória em `/`. O teste em
-`tests/unit/home.test.tsx` valida sua renderização no servidor.
-As responsabilidades abaixo descrevem o projeto do MVP.
+O App Router serve a página inicial, o catálogo e o workspace de dez
+incidentes. O teste em `tests/unit/home.test.tsx` valida a página inicial.
+O executor local exige o segundo processo descrito no [README](../README.md).
 
 ## Fronteiras do monólito modular
 
@@ -31,6 +31,8 @@ De `running`, a suíte pode chegar a `passed` ou `failed`. Ao exceder o prazo,
 usar `timeout`. Falha de inicialização ou protocolo gera `execution-error`.
 Somente `passed` no modo de submissão libera a explicação.
 
-A [decisão de execução local](adr/0001-local-execution.md) mantém o runtime
-em aberto. A BH-010 avalia o isolamento e a BH-011 fixa o protocolo e as
-comparações. Banco e autenticação não participam desse fluxo.
+A [decisão de execução local](adr/0001-local-execution.md) foi implementada
+com QuickJS no ambiente local. A resposta é um vetor posicional com a
+mesma quantidade de elementos que os casos. O controlador atribui IDs
+únicos e mantém as expectativas fora do worker. Ver [limitações](SECURITY.md).
+Banco e autenticação não participam desse fluxo.
