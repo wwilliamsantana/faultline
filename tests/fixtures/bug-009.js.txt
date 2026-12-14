@@ -1,0 +1,11 @@
+async function suggestions(responses) {
+  let visible = 0;
+  let latest = -Infinity;
+  for (const response of responses) {
+    const result = await Promise.resolve(response);
+    if (result.id < latest) continue;
+    latest = result.id;
+    visible = result.value;
+  }
+  return visible;
+}

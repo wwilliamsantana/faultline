@@ -15,16 +15,16 @@ type Result = {
   cases: { id: string; expected: number; actual: number | null; passed: boolean }[];
 } | { status: "timeout" | "execution-error" | "cancelled" };
 
-export function runDiscount(code: string, tests: Challenge["tests"], revision: number,
+export function runChallenge(code: string, tests: Challenge["tests"], revision: number,
   createWorker: () => Worker | ReturnType<typeof import("./local").localRunner>,
-  signal: AbortSignal): Promise<Result> {
-  const inputs = tests.map(t => t.args[0]);
+  signal: AbortSignal, target = "applyDiscount"): Promise<Result> {
+  const inputs = tests.map(t => t.args);
   if (signal.aborted) return Promise.resolve({ status: "cancelled" });
   if (code.length > 16384 || !tests.length || tests.length > 32 ||
       !Number.isSafeInteger(revision) || revision < 0 ||
       new Set(tests.map(t => t.id)).size !== tests.length ||
-      tests.some(t => t.args.length !== 1 || !Number.isFinite(t.args[0]) ||
-        !Number.isFinite(t.expected))) return Promise.resolve({ status: "execution-error" });
+      !/^[a-zA-Z]\w{0,63}$/.test(target) || JSON.stringify(inputs).length > 32768 ||
+      tests.some(t => !Number.isFinite(t.expected))) return Promise.resolve({ status: "execution-error" });
 
   return new Promise(resolve => {
     const id = crypto.randomUUID();
@@ -59,7 +59,7 @@ export function runDiscount(code: string, tests: Challenge["tests"], revision: n
         }));
         finish({ status: cases.every(c => c.passed) ? "passed" : "failed", cases });
       };
-      worker.postMessage({ id, revision, code, inputs });
+      worker.postMessage({ id, revision, code, inputs, target });
     } catch {
       error();
     }

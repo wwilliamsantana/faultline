@@ -1,0 +1,62 @@
+{
+  "id": "BUG-005",
+  "slug": "the-empty-response",
+  "target": "unreadCount",
+  "title": "The Empty Response",
+  "company": "Birch Inbox",
+  "category": "Async",
+  "difficulty": "medium",
+  "severity": "high",
+  "description": "A simulated inbox sync always resets the unread badge.",
+  "expectedBehavior": "Resolve the unread count from the simulated response. Missing counts default to zero.",
+  "actualBehavior": "The badge stays at zero for nonempty inboxes.",
+  "estimatedMinutes": 20,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "unreadCount.js",
+      "editable": true,
+      "content": "async function unreadCount(payload) {\n  const response = Promise.resolve(payload);\n  return response.unread ?? 0;\n}"
+    }
+  ],
+  "entrypoint": "unreadCount.js",
+  "logs": [
+    "response unread=8 badge=0",
+    "response unread=0 badge=0"
+  ],
+  "hints": [
+    "Inspect the type returned by the simulated request.",
+    "Wait for the promise before reading the property."
+  ],
+  "explanation": "The code read a property on a promise. Await the response before applying the fallback.",
+  "tests": [
+    {
+      "id": "unreadCount-1",
+      "args": [
+        {
+          "unread": 8
+        }
+      ],
+      "expected": 8,
+      "title": "Unread messages"
+    },
+    {
+      "id": "unreadCount-2",
+      "args": [
+        {}
+      ],
+      "expected": 0,
+      "title": "Missing count"
+    },
+    {
+      "id": "unreadCount-3",
+      "args": [
+        {
+          "unread": 0
+        }
+      ],
+      "expected": 0,
+      "title": "Empty inbox"
+    }
+  ]
+}

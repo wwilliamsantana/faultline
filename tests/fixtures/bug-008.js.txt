@@ -1,0 +1,5 @@
+function publishedPrice(original, preview) {
+  const draft = { ...original, price: { ...original.price } };
+  draft.price.cents = preview;
+  return original.price.cents;
+}

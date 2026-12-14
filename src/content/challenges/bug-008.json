@@ -1,0 +1,73 @@
+{
+  "id": "BUG-008",
+  "slug": "the-shared-reference",
+  "target": "publishedPrice",
+  "title": "The Shared Reference",
+  "company": "Kiln Studio",
+  "category": "Mutation",
+  "difficulty": "medium",
+  "severity": "high",
+  "description": "A draft price preview changes the published quote.",
+  "expectedBehavior": "Apply the preview update to a separate draft and return the original published price in cents.",
+  "actualBehavior": "Editing a nested draft field changes the original.",
+  "estimatedMinutes": 20,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "publishedPrice.js",
+      "editable": true,
+      "content": "function publishedPrice(original, preview) {\n  const draft = { ...original };\n  draft.price.cents = preview;\n  return original.price.cents;\n}"
+    }
+  ],
+  "entrypoint": "publishedPrice.js",
+  "logs": [
+    "published=500 draft=650 after=650",
+    "published=900 draft=0 after=0"
+  ],
+  "hints": [
+    "Compare the two nested objects by identity.",
+    "A top-level spread preserves nested references."
+  ],
+  "explanation": "The draft shared the price object. Copy that nested level before applying edits.",
+  "tests": [
+    {
+      "id": "publishedPrice-1",
+      "args": [
+        {
+          "price": {
+            "cents": 500
+          }
+        },
+        650
+      ],
+      "expected": 500,
+      "title": "Price increase"
+    },
+    {
+      "id": "publishedPrice-2",
+      "args": [
+        {
+          "price": {
+            "cents": 900
+          }
+        },
+        0
+      ],
+      "expected": 900,
+      "title": "Free preview"
+    },
+    {
+      "id": "publishedPrice-3",
+      "args": [
+        {
+          "price": {
+            "cents": 0
+          }
+        },
+        0
+      ],
+      "expected": 0,
+      "title": "Unchanged draft"
+    }
+  ]
+}

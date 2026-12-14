@@ -1,0 +1,70 @@
+{
+  "id": "BUG-003",
+  "slug": "the-last-page",
+  "target": "pageCount",
+  "title": "The Last Page",
+  "company": "Relay Books",
+  "category": "Pagination",
+  "difficulty": "easy",
+  "severity": "medium",
+  "description": "Readers cannot open the final page of the search results.",
+  "expectedBehavior": "Return the total number of pages for a nonnegative count and positive page size. Empty searches have no pages.",
+  "actualBehavior": "The pager hides a partially filled page.",
+  "estimatedMinutes": 10,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "pageCount.js",
+      "editable": true,
+      "content": "function pageCount(total, size) {\n  return Math.floor(total / size);\n}"
+    }
+  ],
+  "entrypoint": "pageCount.js",
+  "logs": [
+    "matches=21 size=10 pages=2",
+    "matches=20 size=10 pages=2"
+  ],
+  "hints": [
+    "Compare neighboring totals around a page boundary.",
+    "Which rounding direction includes leftover items?"
+  ],
+  "explanation": "Rounding down excluded the remaining items. Round the quotient up.",
+  "tests": [
+    {
+      "id": "pageCount-1",
+      "args": [
+        21,
+        10
+      ],
+      "expected": 3,
+      "title": "Partial page"
+    },
+    {
+      "id": "pageCount-2",
+      "args": [
+        20,
+        10
+      ],
+      "expected": 2,
+      "title": "Exact multiple"
+    },
+    {
+      "id": "pageCount-3",
+      "args": [
+        0,
+        5
+      ],
+      "expected": 0,
+      "title": "No matches"
+    },
+    {
+      "id": "pageCount-4",
+      "args": [
+        1,
+        20
+      ],
+      "expected": 1,
+      "title": "Single item"
+    }
+  ]
+}

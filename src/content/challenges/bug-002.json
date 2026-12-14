@@ -1,0 +1,82 @@
+{
+  "id": "BUG-002",
+  "slug": "the-invisible-user",
+  "target": "countSeats",
+  "title": "The Invisible User",
+  "company": "Harbor Maps",
+  "category": "Filtering",
+  "difficulty": "easy",
+  "severity": "medium",
+  "description": "Support sees suspended accounts in the active seat counter.",
+  "expectedBehavior": "Return the number of users whose active field is exactly true. Missing flags are inactive.",
+  "actualBehavior": "One suspended seat increases the bill.",
+  "estimatedMinutes": 10,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "countSeats.js",
+      "editable": true,
+      "content": "function countSeats(users) {\n  return users.filter(u => u.active !== undefined).length;\n}"
+    }
+  ],
+  "entrypoint": "countSeats.js",
+  "logs": [
+    "active=true,false → seats=2",
+    "missing flag → seats=0"
+  ],
+  "hints": [
+    "Compare a missing flag with a false flag.",
+    "Checking for presence accepts both true and false."
+  ],
+  "explanation": "The filter checked whether the property existed. Require an explicit true value.",
+  "tests": [
+    {
+      "id": "countSeats-1",
+      "args": [
+        [
+          {
+            "active": true
+          },
+          {
+            "active": false
+          }
+        ]
+      ],
+      "expected": 1,
+      "title": "Mixed accounts"
+    },
+    {
+      "id": "countSeats-2",
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "title": "Empty team"
+    },
+    {
+      "id": "countSeats-3",
+      "args": [
+        [
+          {},
+          {
+            "active": true
+          }
+        ]
+      ],
+      "expected": 1,
+      "title": "Missing flag"
+    },
+    {
+      "id": "countSeats-4",
+      "args": [
+        [
+          {
+            "active": false
+          }
+        ]
+      ],
+      "expected": 0,
+      "title": "Suspended account"
+    }
+  ]
+}

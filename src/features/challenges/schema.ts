@@ -22,11 +22,12 @@ export const challengeSchema = z.strictObject({
     editable: z.boolean(),
   })).min(1),
   entrypoint: path,
+  target: text.regex(/^[a-zA-Z]\w{0,63}$/),
   logs: z.array(text).min(1),
   hints: z.array(text).min(2),
   tests: z.array(z.strictObject({
-    id: text, title: text, args: z.array(z.json()), expected: z.json(),
-  })).min(1),
+    id: text, title: text, args: z.array(z.json()), expected: z.number(),
+  })).min(1).max(32),
   explanation: text,
 }).refine(c => unique(c.files.map(f => f.path)), "Duplicate file path")
   .refine(c => c.files.some(f => f.path === c.entrypoint && f.editable),

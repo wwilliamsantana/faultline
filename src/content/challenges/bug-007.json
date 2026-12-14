@@ -1,0 +1,78 @@
+{
+  "id": "BUG-007",
+  "slug": "the-stale-cache",
+  "target": "reading",
+  "title": "The Stale Cache",
+  "company": "Hearth Weather",
+  "category": "Caching",
+  "difficulty": "medium",
+  "severity": "medium",
+  "description": "A weather station displays expired readings at the refresh boundary.",
+  "expectedBehavior": "Return the cached reading only while age in seconds is strictly less than TTL. Otherwise return the fresh reading.",
+  "actualBehavior": "A reading at the exact TTL remains visible.",
+  "estimatedMinutes": 20,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "reading.js",
+      "editable": true,
+      "content": "function reading(age, ttl, cached, fresh) {\n  return age <= ttl ? cached : fresh;\n}"
+    }
+  ],
+  "entrypoint": "reading.js",
+  "logs": [
+    "age=60 ttl=60 cached=14 fresh=18 shown=14",
+    "age=61 ttl=60 shown=18"
+  ],
+  "hints": [
+    "Find the first second that belongs to the expired interval.",
+    "Compare equality with strict inequality."
+  ],
+  "explanation": "The inclusive check extended cache life by one tick. Expire at the boundary.",
+  "tests": [
+    {
+      "id": "reading-1",
+      "args": [
+        60,
+        60,
+        14,
+        18
+      ],
+      "expected": 18,
+      "title": "Exact expiry"
+    },
+    {
+      "id": "reading-2",
+      "args": [
+        59,
+        60,
+        14,
+        18
+      ],
+      "expected": 14,
+      "title": "Still fresh"
+    },
+    {
+      "id": "reading-3",
+      "args": [
+        61,
+        60,
+        14,
+        18
+      ],
+      "expected": 18,
+      "title": "Expired"
+    },
+    {
+      "id": "reading-4",
+      "args": [
+        0,
+        0,
+        3,
+        7
+      ],
+      "expected": 7,
+      "title": "Disabled cache"
+    }
+  ]
+}

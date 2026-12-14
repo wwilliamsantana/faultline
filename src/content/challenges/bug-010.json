@@ -1,0 +1,89 @@
+{
+  "id": "BUG-010",
+  "slug": "the-slow-search",
+  "target": "measuredSearch",
+  "title": "The Slow Search",
+  "company": "Lattice Index",
+  "category": "Complexity",
+  "difficulty": "hard",
+  "severity": "medium",
+  "description": "The index service scans every entry on misses despite storing sorted unique integers.",
+  "expectedBehavior": "Find the target index or return -1 using the supplied read function. Exceeding ceil(log2(length + 1)) reads fails the lookup. Keep the measurement wrapper intact.",
+  "actualBehavior": "A late match exceeds the deterministic read budget.",
+  "estimatedMinutes": 30,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "measuredSearch.js",
+      "editable": true,
+      "content": "function lookup(length, read, target) {\n  for (let i = 0; i < length; i++) {\n    if (read(i) === target) return i;\n  }\n  return -1;\n}\n\nfunction measuredSearch(values, target) {\n  let reads = 0;\n  const result = lookup(values.length, i => {\n    reads++;\n    return values[i];\n  }, target);\n  return reads > Math.ceil(Math.log2(values.length + 1)) ? -2 : result;\n}"
+    }
+  ],
+  "entrypoint": "measuredSearch.js",
+  "logs": [
+    "length=8 target=8 reads=8 budget=4",
+    "length=8 target=1 reads=1 budget=4"
+  ],
+  "hints": [
+    "The array is already ordered.",
+    "Discard half of the remaining interval after reading its midpoint."
+  ],
+  "explanation": "A linear scan wastes the ordering. Binary search reduces the interval each time. The counter measures reads instead of elapsed time.",
+  "tests": [
+    {
+      "id": "measuredSearch-1",
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        8
+      ],
+      "expected": 7,
+      "title": "Last element"
+    },
+    {
+      "id": "measuredSearch-2",
+      "args": [
+        [],
+        1
+      ],
+      "expected": -1,
+      "title": "Empty index"
+    },
+    {
+      "id": "measuredSearch-3",
+      "args": [
+        [
+          1,
+          3,
+          5,
+          7,
+          9
+        ],
+        4
+      ],
+      "expected": -1,
+      "title": "Missing key"
+    },
+    {
+      "id": "measuredSearch-4",
+      "args": [
+        [
+          -3,
+          0,
+          2
+        ],
+        -3
+      ],
+      "expected": 0,
+      "title": "First element"
+    }
+  ]
+}

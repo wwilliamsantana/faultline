@@ -1,0 +1,3 @@
+function countSeats(users) {
+  return users.filter(u => u.active === true).length;
+}

@@ -1,0 +1,58 @@
+{
+  "id": "BUG-004",
+  "slug": "the-broken-date",
+  "target": "reportMonth",
+  "title": "The Broken Date",
+  "company": "Solstice Travel",
+  "category": "Dates",
+  "difficulty": "easy",
+  "severity": "high",
+  "description": "The monthly export groups bookings under the preceding month.",
+  "expectedBehavior": "Return the calendar month from a valid ISO UTC timestamp as a number from 1 through 12.",
+  "actualBehavior": "January is reported as month zero.",
+  "estimatedMinutes": 10,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "reportMonth.js",
+      "editable": true,
+      "content": "function reportMonth(iso) {\n  return new Date(iso).getUTCMonth();\n}"
+    }
+  ],
+  "entrypoint": "reportMonth.js",
+  "logs": [
+    "2024-01-01T00:00:00Z month=0",
+    "2024-12-31T23:59:59Z month=11"
+  ],
+  "hints": [
+    "Check both ends of the calendar.",
+    "Compare the API index with the reporting convention."
+  ],
+  "explanation": "UTC month indices begin at zero. Add one when producing the report.",
+  "tests": [
+    {
+      "id": "reportMonth-1",
+      "args": [
+        "2024-01-01T00:00:00Z"
+      ],
+      "expected": 1,
+      "title": "New year"
+    },
+    {
+      "id": "reportMonth-2",
+      "args": [
+        "2024-02-29T12:00:00Z"
+      ],
+      "expected": 2,
+      "title": "Leap day"
+    },
+    {
+      "id": "reportMonth-3",
+      "args": [
+        "2024-12-31T23:59:59Z"
+      ],
+      "expected": 12,
+      "title": "Year end"
+    }
+  ]
+}

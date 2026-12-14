@@ -1,12 +1,12 @@
 import { expect, test, vi } from "vitest";
 import { challenges } from "../../src/content/challenges";
-import { runDiscount } from "../../src/features/execution/run";
+import { runChallenge } from "../../src/features/execution/run";
 
 const { tests } = challenges[0];
 function start() {
   const controller = new AbortController();
   const worker = { terminate: vi.fn(), postMessage: vi.fn(), onmessage: vi.fn<(event: MessageEvent) => void>() };
-  const result = runDiscount("", tests, 1, () => worker as unknown as Worker, controller.signal);
+  const result = runChallenge("", tests, 1, () => worker as unknown as Worker, controller.signal);
   const { id } = worker.postMessage.mock.calls[0][0];
   const send = (patch = {}) => worker.onmessage(new MessageEvent("message", {
     data: { id, revision: 1, status: "complete", values: tests.map(t => t.expected), ...patch },

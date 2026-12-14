@@ -1,0 +1,3 @@
+function reading(age, ttl, cached, fresh) {
+  return age < ttl ? cached : fresh;
+}

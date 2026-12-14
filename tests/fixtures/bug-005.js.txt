@@ -1,0 +1,4 @@
+async function unreadCount(payload) {
+  const response = await Promise.resolve(payload);
+  return response.unread ?? 0;
+}

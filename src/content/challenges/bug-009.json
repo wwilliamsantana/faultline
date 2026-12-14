@@ -1,0 +1,97 @@
+{
+  "id": "BUG-009",
+  "slug": "the-race-condition",
+  "target": "suggestions",
+  "title": "The Race Condition",
+  "company": "Orbit Search",
+  "category": "Async",
+  "difficulty": "hard",
+  "severity": "high",
+  "description": "Older suggestions sometimes replace the latest search result.",
+  "expectedBehavior": "Requests have unique increasing IDs. Responses arrive in the supplied order through simulated promises. Return the value for the highest ID or zero for no responses.",
+  "actualBehavior": "The last completion always wins.",
+  "estimatedMinutes": 30,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "suggestions.js",
+      "editable": true,
+      "content": "async function suggestions(responses) {\n  let visible = 0;\n  for (const response of responses) {\n    const result = await Promise.resolve(response);\n    visible = result.value;\n  }\n  return visible;\n}"
+    }
+  ],
+  "entrypoint": "suggestions.js",
+  "logs": [
+    "arrival=3:42,1:12 shown=12",
+    "arrival=1:12,3:42 shown=42"
+  ],
+  "hints": [
+    "Separate request order from completion order.",
+    "Keep the greatest request ID seen so far."
+  ],
+  "explanation": "Completion order is not request order. Ignore older IDs when updating the visible result.",
+  "tests": [
+    {
+      "id": "suggestions-1",
+      "args": [
+        [
+          {
+            "id": 3,
+            "value": 42
+          },
+          {
+            "id": 1,
+            "value": 12
+          }
+        ]
+      ],
+      "expected": 42,
+      "title": "Late stale result"
+    },
+    {
+      "id": "suggestions-2",
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "title": "No requests"
+    },
+    {
+      "id": "suggestions-3",
+      "args": [
+        [
+          {
+            "id": 1,
+            "value": 12
+          },
+          {
+            "id": 3,
+            "value": 42
+          }
+        ]
+      ],
+      "expected": 42,
+      "title": "In order"
+    },
+    {
+      "id": "suggestions-4",
+      "args": [
+        [
+          {
+            "id": 2,
+            "value": 7
+          },
+          {
+            "id": 5,
+            "value": 0
+          },
+          {
+            "id": 4,
+            "value": 8
+          }
+        ]
+      ],
+      "expected": 0,
+      "title": "Latest value is zero"
+    }
+  ]
+}

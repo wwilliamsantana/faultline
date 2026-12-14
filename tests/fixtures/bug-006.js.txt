@@ -1,0 +1,10 @@
+function ledgerTotal(events) {
+  let sum = 0;
+  const seen = new Set();
+  for (const event of events) {
+    if (seen.has(event.id)) continue;
+    seen.add(event.id);
+    sum += event.cents;
+  }
+  return sum;
+}

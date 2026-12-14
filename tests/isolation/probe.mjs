@@ -89,12 +89,26 @@ try {
     [reference, "passed"],
   ]) {
     const result = await page.evaluate(({ code, tests }) =>
-      globalThis.client.runDiscount(code, tests, 1,
+      globalThis.client.runChallenge(code, tests, 1,
         () => new Worker("/run.js", { type: "module" }), new AbortController().signal),
       { code, tests: item.tests });
     console.log(result.status, result.cases?.length);
     assert.equal(result.status, status);
     if (status === "failed") assert.equal(result.cases[0].actual, 149.9);
+  }
+  for (let n = 2; n <= 10; n++) {
+    const slug = "bug-" + String(n).padStart(3, "0");
+    const fixture = JSON.parse(await readFile("src/content/challenges/" + slug + ".json", "utf8"));
+    const solution = await readFile("tests/fixtures/" + slug + ".js.txt", "utf8");
+    for (const [code, expected] of [[fixture.files[0].content, "failed"], [solution, "passed"]]) {
+      const result = await page.evaluate(({ code, tests, target }) =>
+        globalThis.client.runChallenge(code, tests, 1,
+          () => new Worker("/run.js", { type: "module" }), new AbortController().signal, target),
+        { code, tests: fixture.tests, target: fixture.target });
+      console.log(slug, result.status, result.cases?.length);
+      assert.equal(result.status, expected);
+      assert.ok(result.cases.every(c => c.actual !== null));
+    }
   }
   assert.deepEqual(requests, []);
 } finally {

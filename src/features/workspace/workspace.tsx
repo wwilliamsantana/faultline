@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Challenge } from "../challenges/schema";
-import { runDiscount } from "../execution/run";
+import { runChallenge } from "../execution/run";
 import { localRunner } from "../execution/local";
 import { Button } from "../../components/ui/button";
 import { Editor } from "../editor/editor";
 import "./workspace.css";
 
-type Result = Awaited<ReturnType<typeof runDiscount>>;
+type Result = Awaited<ReturnType<typeof runChallenge>>;
 
 export default function Workspace({ item }: { item: Challenge }) {
   const [tab, setTab] = useState("Ticket");
@@ -37,7 +37,7 @@ export default function Workspace({ item }: { item: Challenge }) {
     const controller = new AbortController();
     active.current = controller;
     setResult("running");
-    const next = await runDiscount(code, item.tests, revision.current, localRunner, controller.signal);
+    const next = await runChallenge(code, item.tests, revision.current, localRunner, controller.signal, item.target);
     if (!controller.signal.aborted) setResult(next);
   }
 
@@ -59,7 +59,7 @@ export default function Workspace({ item }: { item: Challenge }) {
         <p>{item.description}</p>
         <h2>Expected</h2><p>{item.expectedBehavior}</p>
         <h2>Observed</h2><p>{item.actualBehavior}</p>
-        <h2>Checkout logs</h2>
+        <h2>Incident logs</h2>
         <pre>{item.logs.join("\n")}</pre>
         <h2>Hints · {hints} / {item.hints.length}</h2>
         <ol aria-live="polite">
@@ -94,7 +94,7 @@ export default function Workspace({ item }: { item: Challenge }) {
           {result.cases.map((c, i) => <details key={c.id} open={!c.passed}>
             <summary><strong data-pass={c.passed}>{c.passed ? "Pass" : "Fail"}</strong>
               {" · "}{item.tests[i].title}</summary>
-            <p>Input {item.tests[i].args.join(", ")} · Expected {c.expected} · Received {c.actual ?? "no valid number"}</p>
+            <p>Input {JSON.stringify(item.tests[i].args)} · Expected {c.expected} · Received {c.actual ?? "no valid number"}</p>
           </details>)}
         </>}
       </section>

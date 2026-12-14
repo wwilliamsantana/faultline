@@ -1,0 +1,97 @@
+{
+  "id": "BUG-006",
+  "slug": "the-duplicate-payment",
+  "target": "ledgerTotal",
+  "title": "The Duplicate Payment",
+  "company": "Copper Counter",
+  "category": "Idempotency",
+  "difficulty": "medium",
+  "severity": "critical",
+  "description": "A simulated checkout ledger records retries as new charges.",
+  "expectedBehavior": "Sum integer cents once per transaction ID. The first event wins, even if a retry has a different amount.",
+  "actualBehavior": "A retried transaction doubles its contribution.",
+  "estimatedMinutes": 20,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "ledgerTotal.js",
+      "editable": true,
+      "content": "function ledgerTotal(events) {\n  let sum = 0;\n  for (const event of events) {\n    sum += event.cents;\n  }\n  return sum;\n}"
+    }
+  ],
+  "entrypoint": "ledgerTotal.js",
+  "logs": [
+    "A=300 B=200 A=300 total=800",
+    "C=50 C=70 total=120"
+  ],
+  "hints": [
+    "Trace which identifiers have already contributed.",
+    "Keep seen IDs for the entire batch."
+  ],
+  "explanation": "Every event was counted. Record each ID when its first amount enters the sum.",
+  "tests": [
+    {
+      "id": "ledgerTotal-1",
+      "args": [
+        [
+          {
+            "id": "A",
+            "cents": 300
+          },
+          {
+            "id": "B",
+            "cents": 200
+          },
+          {
+            "id": "A",
+            "cents": 300
+          }
+        ]
+      ],
+      "expected": 500,
+      "title": "Interleaved retries"
+    },
+    {
+      "id": "ledgerTotal-2",
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "title": "Empty batch"
+    },
+    {
+      "id": "ledgerTotal-3",
+      "args": [
+        [
+          {
+            "id": "C",
+            "cents": 50
+          },
+          {
+            "id": "C",
+            "cents": 70
+          }
+        ]
+      ],
+      "expected": 50,
+      "title": "First event wins"
+    },
+    {
+      "id": "ledgerTotal-4",
+      "args": [
+        [
+          {
+            "id": "A",
+            "cents": 100
+          },
+          {
+            "id": "B",
+            "cents": 100
+          }
+        ]
+      ],
+      "expected": 200,
+      "title": "Equal amounts, different IDs"
+    }
+  ]
+}

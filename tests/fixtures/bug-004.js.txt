@@ -1,0 +1,3 @@
+function reportMonth(iso) {
+  return new Date(iso).getUTCMonth() + 1;
+}
