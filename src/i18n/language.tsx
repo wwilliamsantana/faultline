@@ -36,9 +36,9 @@ export function useLanguage() {
 export function LanguageSwitch() {
   const { pt, choose } = useContext(Language);
   return <div className="language" role="group" aria-label={pt ? "Idioma" : "Language"}>
-    <button type="button" lang="en" aria-label="English" aria-pressed={!pt}
+    <button type="button" lang="en" aria-label="EN · English" aria-pressed={!pt}
       onClick={() => choose(false)}>EN</button>
-    <button type="button" lang="pt-BR" aria-label="Português do Brasil" aria-pressed={pt}
+    <button type="button" lang="pt-BR" aria-label="PT-BR · Português do Brasil" aria-pressed={pt}
       onClick={() => choose(true)}>PT-BR</button>
   </div>;
 }
