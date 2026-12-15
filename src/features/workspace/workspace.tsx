@@ -13,7 +13,10 @@ import "./workspace.css";
 
 type Result = Awaited<ReturnType<typeof runChallenge>>;
 
-export default function Workspace({ item }: { item: Challenge }) {
+export default function Workspace({ item, nextIncident }: {
+  item: Challenge;
+  nextIncident: Pick<Challenge, "id" | "slug"> | null;
+}) {
   const { pt, t } = useLanguage();
   const copy = pt ? incidents[item.id] : item;
   const [tab, setTab] = useState("Ticket");
@@ -35,7 +38,9 @@ export default function Workspace({ item }: { item: Challenge }) {
   }, [item.entrypoint]);
 
   const [submitted, setSubmitted] = useState(false);
+  const passed = result !== "running" && result?.status === "passed";
   async function run(submit: boolean) {
+    if (submit && !passed) return;
     setSubmitted(submit);
     active.current?.abort();
     const controller = new AbortController();
@@ -78,8 +83,10 @@ export default function Workspace({ item }: { item: Challenge }) {
         <h2>{item.entrypoint}{code !== initial && t(" · Modified", " · Alterado")}</h2>
         <Editor key={generation} initial={initial} onChange={edit} />
         <div className="actions">
-          <Button onClick={() => run(false)} disabled={result === "running"}>{t("Run tests", "Executar testes")}</Button>
-          <Button primary onClick={() => run(true)} disabled={result === "running"}>{t("Submit solution", "Enviar solução")}</Button>
+          <Button primary={!passed} onClick={() => run(false)} disabled={result === "running"}>{t("Run tests", "Executar testes")}</Button>
+          {(!submitted || !passed) && <Button primary={passed} onClick={() => run(true)} disabled={!passed}>
+            {submitted && result === "running" ? t("Submitting…", "Enviando…") : t("Submit solution", "Enviar solução")}
+          </Button>}
           <Button onClick={() => {
             if (code !== initial && !window.confirm(t("Discard your edits and restore the original code?", "Descartar suas alterações e restaurar o código original?"))) return;
             edit(initial);
@@ -93,8 +100,15 @@ export default function Workspace({ item }: { item: Challenge }) {
             t("Execution error. Check the local runner and try again.", "Erro de execução. Verifique o executor local e tente novamente.")}
         </div>
         {result && result !== "running" && "cases" in result && <>
-          {submitted && result.status === "passed" && <aside className="panel">
+          {submitted && result.status === "passed" && <aside className="panel resolution">
+            <p role="status">{t("Solution accepted", "Solução aprovada")} · {item.id}</p>
             <h2>{t("Root cause", "Causa raiz")}</h2><p>{copy.explanation}</p>
+            {nextIncident ? <Link className="action primary" href={"/challenges/" + nextIncident.slug}>
+              {t("Next bug", "Próximo bug")} · {nextIncident.id} →
+            </Link> : <>
+              <p>{t("This is the last incident in the queue.", "Este é o último incidente do catálogo.")}</p>
+              <Link className="action primary" href="/challenges">{t("Back to catalog", "Voltar ao catálogo")} →</Link>
+            </>}
           </aside>}
           {result.cases.map((c, i) => <details key={c.id} open={!c.passed}>
             <summary><strong data-pass={c.passed}>{c.passed ? t("Pass", "Passou") : t("Fail", "Falhou")}</strong>

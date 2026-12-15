@@ -25,3 +25,8 @@ em celular físico continuam sem verificação.
 
 O seletor EN / PT-BR aparece no cabeçalho das três telas. Os dois botões
 indicam a opção ativa com aria-pressed e aceitam ativação pelo teclado.
+
+No workspace, o destaque passa de Executar testes para Enviar solução quando
+todos os casos passam. A confirmação exibe a causa raiz e o próximo ID no
+mesmo painel, com retorno ao catálogo no último incidente. A edição remove
+o painel e exige uma nova execução antes do envio.

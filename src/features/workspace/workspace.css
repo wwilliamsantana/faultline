@@ -20,6 +20,9 @@
 .split .editor, .split textarea { width: 100%; height: clamp(260px, 38dvh, 540px); border: 1px solid var(--control); margin-bottom: var(--gap); font-size: 16px; }
 .editor:focus-within { outline: 2px solid var(--accent); }
 .split [role=status] { margin-top: 24px; border-top: 1px solid var(--border); padding-block: 16px; font-family: var(--mono); }
+.split .resolution { border-left: 3px solid var(--success); margin-bottom: var(--gap); }
+.split .resolution [role=status] { color: var(--success); border: 0; margin: 0; padding: 0 0 12px; }
+.resolution .action, .resolution p + p { margin-top: var(--gap); }
 @media (max-width: 760px) {
   .work nav { display: flex; }
   .work header input, .split[data-tab="Ticket"] section, .split[data-tab="Code"] article { display: none; }

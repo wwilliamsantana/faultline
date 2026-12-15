@@ -14,9 +14,12 @@ mostra a divergência. A explicação do erro fica reservada à conclusão.
 2. Usar **Run tests** no código inicial. O caso 150 deve mostrar 135 como
    esperado e 149,90 como obtido. Os casos 80 e 100 devem permanecer inalterados.
 3. Pedir dicas uma por vez. Editar o código invalida o resultado anterior.
-4. Usar **Submit solution**. A suíte completa roda novamente sobre a edição
-   atual. Só a aprovação dessa execução libera a causa raiz e a regressão.
-5. Usar **Reset code**. Com alterações, cancelar preserva a edição e confirmar
+4. Após todos os testes passarem, usar **Submit solution**. A suíte completa
+   roda novamente sobre a edição atual. Só a aprovação dessa execução libera
+   a causa raiz e o avanço para o próximo incidente na ordem do catálogo.
+5. Ler a explicação e selecionar **Next bug** ou, no último incidente,
+   voltar ao catálogo. O avanço é opcional e não registra progresso permanente.
+6. Usar **Reset code** para recomeçar. Com alterações, cancelar preserva a edição e confirmar
    restaura o original e limpa o resultado.
 
 O marco exige o fluxo acima e as evidências de isolamento do

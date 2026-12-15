@@ -9,6 +9,7 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByLabel("Ticket width")).toHaveValue("41");
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByRole("status")).toContainText("3 / 7 passed");
+  await expect(page.getByRole("button", { name: "Submit solution" })).toBeDisabled();
   await expect(page.getByText(/Received 149.9/)).toBeVisible();
   await page.locator(".monaco-editor").first().click();
   await page.keyboard.press("Control+a");
@@ -26,6 +27,7 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByText("Root cause", { exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Submit solution" }).click();
   await expect(page.getByText("Root cause", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Next bug/ })).toHaveAttribute("href", "/challenges/the-invisible-user");
   page.once("dialog", dialog => dialog.dismiss());
   await page.getByText("Reset code").click();
   await expect(page.getByText(/Modified/)).toBeVisible();
@@ -48,3 +50,39 @@ test("investigate the discount incident", async ({ page }) => {
   await expect(page.getByText(/checkout #814/)).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
 });
+
+for (const [id, slug] of [["001", "the-missing-discount"], ["010", "the-slow-search"]]) {
+  test("advance after submitting BUG-" + id, async ({ page }) => {
+    await page.goto("/challenges/" + slug);
+    await page.getByRole("button", { name: "Português do Brasil" }).click();
+    const editor = page.locator(".monaco-editor").first();
+    const submit = page.getByRole("button", { name: "Enviar solução" });
+    const run = page.getByRole("button", { name: "Executar testes" });
+    const advance = page.getByRole("link", { name: /Próximo bug|Voltar ao catálogo/ });
+    await editor.click();
+    await page.keyboard.press("Control+a");
+    const code = await readFile("tests/fixtures/bug-" + id + ".js.txt", "utf8");
+    await page.keyboard.insertText(code.replace(/\s+/g, " "));
+    await run.click();
+    await expect(submit).toBeEnabled();
+    await expect(advance).toHaveCount(0);
+    await submit.click();
+    await expect(page.getByText(/Solução aprovada/)).toBeVisible();
+    if (id === "001") {
+      await editor.click();
+      await page.keyboard.press("Control+End");
+      await page.keyboard.insertText(" ");
+      await expect(advance).toHaveCount(0);
+      await expect(submit).toBeDisabled();
+      await run.click();
+      await submit.click();
+      await expect(advance).toContainText("BUG-002");
+      await page.setViewportSize({ width: 320, height: 700 });
+      await page.getByRole("button", { name: "Código", exact: true }).click();
+      expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
+    }
+    await advance.click();
+    await expect(page).toHaveURL(id === "001" ? /the-invisible-user$/ : /challenges$/);
+    if (id === "001") await expect(page.getByRole("heading", { name: "O usuário invisível" })).toBeVisible();
+  });
+}
