@@ -8,6 +8,8 @@
   "scripts": {
     "test:e2e": "playwright test",
     "runner": "node scripts/runner.mjs",
+    "build:runner": "node scripts/build-runner.mjs",
+    "test:deployment": "node tests/isolation/deployment.mjs",
     "test:isolation": "node tests/isolation/probe.mjs",
     "dev": "next dev",
     "build": "next build",

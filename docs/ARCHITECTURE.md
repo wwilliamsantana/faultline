@@ -36,3 +36,5 @@ com QuickJS no ambiente local. A resposta é um vetor posicional com a
 mesma quantidade de elementos que os casos. O controlador atribui IDs
 únicos e mantém as expectativas fora do worker. Ver [limitações](SECURITY.md).
 Banco e autenticação não participam desse fluxo.
+
+O [executor estático](adr/0002-static-runner.md) compartilha os arquivos da ponte e do worker com o servidor local. Consulte o [guia de implantação](VERCEL.md).

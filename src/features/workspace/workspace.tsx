@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Challenge } from "../challenges/schema";
 import { runChallenge } from "../execution/run";
-import { localRunner } from "../execution/local";
+import { createRunner } from "../execution/runner";
 import { Button } from "../../components/ui/button";
 import { Editor } from "../editor/editor";
 import "./workspace.css";
@@ -87,7 +87,7 @@ export default function Workspace({ item, nextIncident }: {
     const controller = new AbortController();
     active.current = controller;
     setResult("running");
-    const next = await runChallenge(code, item.tests, revision.current, localRunner, controller.signal, item.target);
+    const next = await runChallenge(code, item.tests, revision.current, createRunner, controller.signal, item.target);
     if (!controller.signal.aborted) setResult(next);
   }
 
@@ -137,7 +137,7 @@ export default function Workspace({ item, nextIncident }: {
           {!result ? t("Ready to test", "Pronto para testar") : result === "running" ? t("Running…", "Executando…") :
             "cases" in result ? result.cases.filter(c => c.passed).length + " / " + result.cases.length + t(" passed", " passaram") :
             result.status === "timeout" ? t("Time limit reached. Check for loops or an unavailable runner.", "Tempo esgotado. Verifique se há loops ou se o executor está indisponível.") :
-            t("Execution error. Check the local runner and try again.", "Erro de execução. Verifique o executor local e tente novamente.")}
+            t("Execution error. Check the runner and try again.", "Erro de execução. Verifique o executor e tente novamente.")}
         </div>
         {result && result !== "running" && "cases" in result && <>
           {submitted && result.status === "passed" && <aside className="panel resolution">

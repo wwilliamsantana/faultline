@@ -104,3 +104,7 @@ recebe o código. O sandbox permite scripts e origem própria para carregar
 o worker entre recursos do executor. Manter as duas origens distintas.
 O navegador deve permitir ambas as origens locais. O teste E2E confirmou a
 execução inicial no Edge. Ainda falta revisar a implantação pública.
+
+## BH-020 · preparação para hospedagem
+
+A [decisão de hospedagem](adr/0002-static-runner.md) exige dois destinos. O teste de implantação no Edge usou HTTPS interceptado, validou a rejeição de configurações inválidas e de um iframe em origem externa, falha inicial, aprovação, timeout e recuperação. O limite de três segundos inclui a transferência dos arquivos. A simulação não comprova as políticas da CDN. Manter a liberação pública bloqueada até concluir a [validação no destino](VERCEL.md) e revisar os riscos residuais acima.

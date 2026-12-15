@@ -21,4 +21,5 @@ jobs:
       - run: npm run check
       - run: node tests/design.mjs
       - run: npm run test:isolation
+      - run: npm run test:deployment
       - run: npm run test:e2e

@@ -1,47 +1,17 @@
 import { createServer } from "node:http";
-import { build } from "esbuild";
+import { localApp, localExecutor } from "../src/features/execution/origins.ts";
+import { runnerAssets } from "./runner-assets.mjs";
 
-const { outputFiles } = await build({
-  entryPoints: ["src/features/execution/worker.ts"],
-  bundle: true, format: "esm", write: false, platform: "browser",
-});
-const pages = new Map([
-  ["/", ["text/html", '<!doctype html><script src="/bridge.js"></script>']],
-  ["/bridge.js", ["text/javascript", `
-    addEventListener("message", event => {
-      if (event.origin !== "http://localhost:3000" || event.source !== parent ||
-          event.data !== "run" || event.ports.length !== 1) return;
-      const port = event.ports[0];
-      port.onmessage = ({ data }) => {
-        port.onmessage = null;
-        const worker = new Worker("/worker.js", { type: "module" });
-        const timer = setTimeout(() => finish(null), 3000);
-        function finish(result) {
-          clearTimeout(timer);
-          worker.terminate();
-          port.postMessage(result);
-          port.close();
-        }
-        worker.onmessage = event => finish(event.data);
-        worker.onerror = () => finish(null);
-        worker.postMessage(data);
-      };
-    });
-  `]],
-  ["/worker.js", ["text/javascript", outputFiles[0].contents]],
-]);
-
+const { files, frameHeaders, workerHeaders } = await runnerAssets(localApp, localExecutor);
+const { hostname, host, port } = new URL(localExecutor);
 createServer((req, res) => {
-  const entry = pages.get(req.url);
-  if (req.headers.host !== "127.0.0.1:4317" || req.method !== "GET" || !entry) {
+  const file = req.url === "/" ? "index.html" : req.url.slice(1);
+  if (req.headers.host !== host || req.method !== "GET" || !Object.hasOwn(files, file)) {
     res.writeHead(404).end();
     return;
   }
-  const policy = req.url === "/worker.js"
-    ? "default-src 'none'; script-src 'wasm-unsafe-eval'"
-    : "default-src 'none'; script-src 'self'; worker-src 'self'; frame-ancestors http://localhost:3000";
   res.writeHead(200, {
-    "Content-Type": entry[0], "Content-Security-Policy": policy,
-    "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-  }).end(entry[1]);
-}).listen(4317, "127.0.0.1", () => console.log("Local runner ready on port 4317"));
+    ...file === "worker.js" ? workerHeaders : frameHeaders,
+    "Content-Type": file === "index.html" ? "text/html" : "text/javascript",
+  }).end(files[file]);
+}).listen(Number(port), hostname, () => console.log("Local runner ready on port " + port));

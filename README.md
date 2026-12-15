@@ -9,9 +9,11 @@ Use Node.js 24 and npm. Run `npm ci` from the repository root, then
 
 In a second terminal run `npm run runner`. Open the first incident from
 http://localhost:3000. The local runner uses a separate origin on
-127.0.0.1:4317. Restart it after changing the worker. Public execution is disabled.
+127.0.0.1:4317. Restart it after changing the worker. Hosted execution requires two explicitly configured HTTPS origins.
 
 ## Project documentation
+
+- [Vercel setup and verification](docs/VERCEL.md)
 
 - [Product requirements](docs/PRD.md) and [architecture](docs/ARCHITECTURE.md)
 - [Execution security requirements](docs/SECURITY.md)

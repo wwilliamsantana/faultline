@@ -16,7 +16,7 @@ type Result = {
 } | { status: "timeout" | "execution-error" | "cancelled" };
 
 export function runChallenge(code: string, tests: Challenge["tests"], revision: number,
-  createWorker: () => Worker | ReturnType<typeof import("./local").localRunner>,
+  createWorker: () => Worker | ReturnType<typeof import("./runner").createRunner>,
   signal: AbortSignal, target = "applyDiscount"): Promise<Result> {
   const inputs = tests.map(t => t.args);
   if (signal.aborted) return Promise.resolve({ status: "cancelled" });
