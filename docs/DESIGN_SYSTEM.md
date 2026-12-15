@@ -18,8 +18,11 @@ testar Tab, salto de botão desabilitado e texto longo. O menor contraste de
 texto medido nos dois fundos é 5,16:1. A verificação não cobre todas as telas
 ou tecnologias assistivas.
 
-O workspace usa um controle de largura acessível pelas setas e alterna
-entre Ticket e Code até 760 px. Logs quebram linhas mantendo os valores.
+A divisória vertical tem área de arraste de 24 px e destaque laranja ao
+passar o mouse. O chamado ocupa de 25% a 70% da largura. Clique duplo
+restaura 40%. Setas ajustam um ponto percentual, ou cinco com Shift.
+Home e End selecionam os extremos. Até 760 px as abas Ticket e Code
+substituem a divisória. Logs quebram linhas mantendo os valores.
 O E2E cobre 320 px no Edge. Teclado virtual, toque e barras do navegador
 em celular físico continuam sem verificação.
 

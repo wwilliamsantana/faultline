@@ -13,6 +13,47 @@ import "./workspace.css";
 
 type Result = Awaited<ReturnType<typeof runChallenge>>;
 
+const minWidth = 25;
+const maxWidth = 70;
+const initialWidth = 40;
+
+function Divider({ size, resize }: { size: number; resize: (width: number) => void }) {
+  const { t } = useLanguage();
+  const drag = useRef<{ x: number; width: number; start: number } | null>(null);
+  const update = (value: number) => resize(Math.max(minWidth, Math.min(maxWidth, Math.round(value))));
+  return <div className="divider" role="separator" tabIndex={0}
+    aria-orientation="vertical" aria-controls="ticket"
+    aria-label={t("Ticket width", "Largura do chamado")}
+    aria-valuemin={minWidth} aria-valuemax={maxWidth} aria-valuenow={size}
+    aria-valuetext={size + "%"}
+    title={t("Drag to resize · Double-click to reset", "Arraste para ajustar · Clique duas vezes para restaurar")}
+    onPointerDown={event => {
+      if (!event.isPrimary || event.button !== 0 || drag.current) return;
+      const handle = event.currentTarget;
+      handle.setPointerCapture(event.pointerId);
+      drag.current = { x: event.clientX, width: handle.parentElement!.clientWidth, start: size };
+    }}
+    onPointerMove={event => {
+      const origin = drag.current;
+      if (!origin || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+      update(origin.start + (event.clientX - origin.x) * 100 / origin.width);
+    }}
+    onLostPointerCapture={() => { drag.current = null; }}
+    onDoubleClick={() => resize(initialWidth)}
+    onKeyDown={event => {
+      const step = event.shiftKey ? 5 : 1;
+      switch (event.key) {
+        case "ArrowLeft": update(size - step); break;
+        case "ArrowRight": update(size + step); break;
+        case "Home": update(minWidth); break;
+        case "End": update(maxWidth); break;
+        default: return;
+      }
+      event.preventDefault();
+    }}
+  />;
+}
+
 export default function Workspace({ item, nextIncident }: {
   item: Challenge;
   nextIncident: Pick<Challenge, "id" | "slug"> | null;
@@ -20,7 +61,7 @@ export default function Workspace({ item, nextIncident }: {
   const { pt, t } = useLanguage();
   const copy = pt ? incidents[item.id] : item;
   const [tab, setTab] = useState("Ticket");
-  const [size, setSize] = useState(40);
+  const [size, setSize] = useState(initialWidth);
   const [hints, setHints] = useState(0);
   const [generation, setGeneration] = useState(0);
   const [result, setResult] = useState<Result | "running" | null>(null);
@@ -54,15 +95,13 @@ export default function Workspace({ item, nextIncident }: {
     <header>
       <Link href="/">Faultline</Link>
       <span className="label">{item.id}</span>
-      <input type="range" min="30" max="55" aria-label={t("Ticket width", "Largura do chamado")} value={size}
-        onChange={e => setSize(Number(e.target.value))} />
       <LanguageSwitch />
     </header>
     <nav aria-label={t("Workspace views", "Painéis de trabalho")}>{["Ticket", "Code"].map(name =>
       <Button key={name} aria-pressed={tab === name} primary={tab === name}
         onClick={() => setTab(name)}>{name === "Ticket" ? t("Ticket", "Chamado") : t("Code", "Código")}</Button>)}</nav>
-    <div className="split" data-tab={tab} style={{ gridTemplateColumns: size + "% minmax(0,1fr)" }}>
-      <article>
+    <div className="split" data-tab={tab} style={{ gridTemplateColumns: size + "% 0 minmax(0,1fr)" }}>
+      <article id="ticket">
         <span className="label">{item.company}</span>
         <h1>{copy.title}</h1>
         <small>{pt ? severity[item.severity] : item.severity + " severity"} · {pt ? terms[item.difficulty] : item.difficulty} · {item.estimatedMinutes} min</small>
@@ -79,6 +118,7 @@ export default function Workspace({ item, nextIncident }: {
           {hints >= copy.hints.length ? t("All hints shown", "Todas as dicas exibidas") : t("Show next hint", "Mostrar próxima dica")}
         </Button>
       </article>
+      <Divider size={size} resize={setSize} />
       <section>
         <h2>{item.entrypoint}{code !== initial && t(" · Modified", " · Alterado")}</h2>
         <Editor key={generation} initial={initial} onChange={edit} />

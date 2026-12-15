@@ -5,8 +5,18 @@ test("investigate the discount incident", async ({ page }) => {
   await page.goto("/");
   await page.getByText("Open incident", { exact: false }).click();
   await expect(page.getByText(/checkout #814/)).toBeVisible();
-  await page.getByLabel("Ticket width").press("ArrowRight");
-  await expect(page.getByLabel("Ticket width")).toHaveValue("41");
+  const divider = page.getByRole("separator", { name: "Ticket width" });
+  await divider.press("ArrowRight");
+  await expect(divider).toHaveAttribute("aria-valuenow", "41");
+  await divider.hover();
+  await expect(divider).toHaveCSS("cursor", "col-resize");
+  const width = await page.locator(".split").evaluate(el => el.clientWidth);
+  await page.mouse.down();
+  await page.mouse.move(width * 0.6, 240, { steps: 6 });
+  await page.mouse.up();
+  await expect(divider).toHaveAttribute("aria-valuenow", "60");
+  await divider.dblclick();
+  await expect(divider).toHaveAttribute("aria-valuenow", "40");
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByRole("status")).toContainText("3 / 7 passed");
   await expect(page.getByRole("button", { name: "Submit solution" })).toBeDisabled();
@@ -38,6 +48,7 @@ test("investigate the discount incident", async ({ page }) => {
   await page.getByRole("button", { name: "Run tests" }).click();
   await expect(page.getByText("3 / 7 passed")).toBeVisible();
   await page.setViewportSize({ width: 320, height: 700 });
+  await expect(divider).toBeHidden();
   await page.getByRole("button", { name: "Code", exact: true }).click();
   await expect(page.getByText("checkout.js")).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);

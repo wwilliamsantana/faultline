@@ -17,6 +17,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | BH-009 | DONE | BH-008 | Manter rascunho em memória por arquivo e invalidar resultado ao editar, inclusive durante execução. |
 | BH-012 | DONE | BH-009, BH-011 | Mostrar resultados por caso e distinguir timeout de falha. Submissão reexecuta a suíte e só revela a explicação após sucesso atual. |
 | BH-022 | DONE | BH-012, BH-015 | Habilitar envio após todos os testes passarem. Após revalidação, oferecer o próximo bug ou o catálogo no último incidente. Invalidar avanço ao editar. |
+| BH-023 | DONE | BH-007 | Ajustar a largura pelo divisor vertical com mouse ou teclado, restaurar por clique duplo e preservar abas em telas estreitas. |
 | BH-013 | DONE | BH-007 | Revelar uma dica por ação e sinalizar o fim da sequência. |
 | BH-014 | DONE | BH-009, BH-012 | Cancelar preserva alterações. Confirmar restaura arquivos e descarta resultados pendentes. |
 | BH-006 | DONE | BH-005, BH-007 | Combinar filtros de dificuldade e categoria, limpar filtros, tratar lista vazia e abrir o incidente correto. |

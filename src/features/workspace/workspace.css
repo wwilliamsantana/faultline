@@ -6,12 +6,36 @@
 .work { min-height: 100dvh; }
 .work header, .work nav { display: flex; align-items: center; gap: var(--gap); padding: 16px 5%; border-bottom: 1px solid var(--border); }
 .work header a { font-weight: 750; text-decoration: none; font-size: 20px; }
-.work header input { margin-left: auto; accent-color: var(--accent); }
+.work header .language { margin-left: auto; }
 .work nav { display: none; }
 .work button { touch-action: manipulation; user-select: none; }
 .split { display: grid; }
-.split > * { min-width: 0; padding: clamp(20px, 3vw, 48px); }
-.split article { background: var(--surface); border-right: 1px solid var(--border); }
+.split > :is(article, section) { min-width: 0; padding: clamp(20px, 3vw, 48px); }
+.split article { background: var(--surface); }
+.divider {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  margin-left: -12px;
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+.divider::before, .divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+.divider::before { inset-block: 0; width: 1px; background: var(--border); }
+.divider::after { top: min(45%, 36dvh); height: 44px; width: 4px; background: var(--control); }
+.divider:is(:active, :focus-visible)::before { width: 2px; background: var(--accent); }
+.divider:is(:active, :focus-visible)::after { background: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .divider:hover::before { background: var(--accent); width: 2px; }
+  .divider:hover::after { background: var(--accent); }
+}
 .split h1 { margin: 10px 0; line-height: 1.2; letter-spacing: -.03em; }
 .split p, .split small { color: var(--muted); }
 .split h2 { font-size: 16px; margin-bottom: 8px; }
@@ -25,6 +49,6 @@
 .resolution .action, .resolution p + p { margin-top: var(--gap); }
 @media (max-width: 760px) {
   .work nav { display: flex; }
-  .work header input, .split[data-tab="Ticket"] section, .split[data-tab="Code"] article { display: none; }
+  .divider, .split[data-tab="Ticket"] section, .split[data-tab="Code"] article { display: none; }
   .split { display: block; }
 }

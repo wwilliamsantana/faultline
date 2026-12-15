@@ -1,6 +1,8 @@
 # Faultline — 15/12/2026
 
-- Fase atual: validação local do MVP. Última entrega completa: BH-022.
+- Fase atual: validação local do MVP. Última entrega completa: BH-023.
+- Divisória ajustável no workspace. Sete testes E2E passaram no Edge,
+  incluindo arraste, teclado, clique duplo e abas a 320 px.
 - Envio após aprovação dos testes e avanço opcional na ordem do catálogo.
   Sete E2E passaram no Edge, incluindo avanço, edição, último bug e axe.
 - Seletor EN / PT-BR com preferência local. Build, lint, tipos, 27 testes
