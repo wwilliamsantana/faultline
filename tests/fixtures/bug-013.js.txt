@@ -1,0 +1,3 @@
+function captionSize(text) {
+  return Array.from(text).length;
+}

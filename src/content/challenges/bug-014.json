@@ -1,0 +1,74 @@
+{
+  "id": "BUG-014",
+  "slug": "the-split-address",
+  "target": "fieldCount",
+  "title": "The Split Address",
+  "company": "Lago Freight",
+  "category": "Parsing",
+  "difficulty": "medium",
+  "severity": "high",
+  "description": "Street names shift columns in a shipment import.",
+  "expectedBehavior": "Count fields in one valid CSV row, including empty fields. Quoted fields may contain commas and doubled quotes. An empty row has one field.",
+  "actualBehavior": "A comma inside an address creates an extra field.",
+  "estimatedMinutes": 18,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "fieldCount.js",
+      "editable": true,
+      "content": "function fieldCount(row) {\n  return row.split(\",\").length;\n}"
+    }
+  ],
+  "entrypoint": "fieldCount.js",
+  "logs": [
+    "row=\"Rua A, 5\",BR fields=3",
+    "row=A,,B fields=3"
+  ],
+  "hints": [
+    "Which commas separate fields?",
+    "Track whether the scan is inside quotes. Two consecutive quotes restore the same state."
+  ],
+  "explanation": "Splitting ignores quoted regions. Count only separators outside quotes, starting with one field.",
+  "tests": [
+    {
+      "id": "fieldCount-1",
+      "title": "Address",
+      "args": [
+        "\"Rua A, 5\",BR"
+      ],
+      "expected": 2
+    },
+    {
+      "id": "fieldCount-2",
+      "title": "Empty row",
+      "args": [
+        ""
+      ],
+      "expected": 1
+    },
+    {
+      "id": "fieldCount-3",
+      "title": "Empty fields",
+      "args": [
+        ",A,,"
+      ],
+      "expected": 4
+    },
+    {
+      "id": "fieldCount-4",
+      "title": "Escaped quotes",
+      "args": [
+        "1,\"a\"\"b,c,d\",2"
+      ],
+      "expected": 3
+    },
+    {
+      "id": "fieldCount-5",
+      "title": "Multiple quoted fields",
+      "args": [
+        "\"a,b\",\"c,d\""
+      ],
+      "expected": 2
+    }
+  ]
+}

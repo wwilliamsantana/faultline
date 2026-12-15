@@ -1,0 +1,10 @@
+function minTokens(values, amount) {
+  const best = Array(amount + 1).fill(Infinity);
+  best[0] = 0;
+  for (let i = 1; i <= amount; i++) {
+    for (const v of values) {
+      if (v <= i) best[i] = Math.min(best[i], best[i - v] + 1);
+    }
+  }
+  return Number.isFinite(best[amount]) ? best[amount] : -1;
+}

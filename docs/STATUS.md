@@ -1,5 +1,9 @@
 # Faultline — 15/12/2026
 
+- BH-024 concluída. O catálogo agora contém 20 incidentes em EN e PT-BR.
+  Os 20 originais falharam e as referências passaram nos 89 casos, 49 novos.
+  Lint, tipos, build, 37 testes unitários e 8 E2E no Edge passaram,
+  incluindo avanço do BUG-010 ao BUG-011 e retorno ao catálogo no BUG-020.
 - Fase atual: validação local do MVP. BH-019 confirmada. BH-020 em andamento.
 - Divisória ajustável no workspace. Sete testes E2E passaram no Edge,
   incluindo arraste, teclado, clique duplo e abas a 320 px.

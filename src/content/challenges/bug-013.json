@@ -1,0 +1,66 @@
+{
+  "id": "BUG-013",
+  "slug": "the-short-caption",
+  "target": "captionSize",
+  "title": "The Short Caption",
+  "company": "Finch Press",
+  "category": "Unicode",
+  "difficulty": "easy",
+  "severity": "low",
+  "description": "The caption editor overcounts symbols.",
+  "expectedBehavior": "Count Unicode code points. Combining marks count separately.",
+  "actualBehavior": "One rocket uses two slots.",
+  "estimatedMinutes": 12,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "captionSize.js",
+      "editable": true,
+      "content": "function captionSize(text) {\n  return text.length;\n}"
+    }
+  ],
+  "entrypoint": "captionSize.js",
+  "logs": [
+    "text=🚀 size=2",
+    "text=A size=1"
+  ],
+  "hints": [
+    "Compare a rocket with a plain letter.",
+    "String iteration and length use different units."
+  ],
+  "explanation": "Length counts UTF-16 units. Iteration joins surrogate pairs into code points.",
+  "tests": [
+    {
+      "id": "captionSize-1",
+      "title": "Launch",
+      "args": [
+        "A🚀"
+      ],
+      "expected": 2
+    },
+    {
+      "id": "captionSize-2",
+      "title": "Blank",
+      "args": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "id": "captionSize-3",
+      "title": "Accent",
+      "args": [
+        "á"
+      ],
+      "expected": 2
+    },
+    {
+      "id": "captionSize-4",
+      "title": "Two symbols",
+      "args": [
+        "🚀🎵"
+      ],
+      "expected": 2
+    }
+  ]
+}

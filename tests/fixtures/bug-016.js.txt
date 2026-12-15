@@ -1,0 +1,3 @@
+function seek(start, offset, size) {
+  return ((start + offset) % size + size) % size;
+}

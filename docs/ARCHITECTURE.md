@@ -1,6 +1,6 @@
 # Arquitetura do Faultline
 
-O App Router serve a página inicial, o catálogo e o workspace de dez
+O App Router serve a página inicial, o catálogo e o workspace de vinte
 incidentes. O teste em `tests/unit/home.test.tsx` valida a página inicial.
 O executor local exige o segundo processo descrito no [README](../README.md).
 

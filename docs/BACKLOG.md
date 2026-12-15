@@ -24,6 +24,7 @@ indicam pré-requisitos técnicos. Critérios detalhados no [PRD](PRD.md).
 | BH-004 | DONE | BH-006 | Acessar catálogo e BUG-001 pela página inicial sem cadastro. |
 | BH-015 | DONE | BH-011, BH-006 | Validar dez incidentes autorais. Para cada um, comprovar falha inicial e sucesso da referência em casos normais, limites e regressões. |
 | BH-019 | DONE | BH-004, BH-012, BH-013, BH-014, BH-015 | CI executa verificações sem segredos. Cobrir fluxo do PRD em E2E, acessibilidade e regressões de isolamento. |
+| BH-024 | DONE | BH-015, BH-021, BH-022 | Adicionar BUG-011 a BUG-020 em dois idiomas. Validar originais, referências, avanço e retorno ao catálogo. |
 | BH-020 | IN_PROGRESS | BH-019, autorização | Validar deploy, políticas de isolamento e fluxo principal no destino. Registrar limitações. |
 
 ## P1 · após validação do fluxo principal

@@ -1,0 +1,3 @@
+function retryCount(count) {
+  return count ?? 3;
+}

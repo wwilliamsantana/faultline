@@ -1,0 +1,3 @@
+function cueReady(active, required) {
+  return Number((active & required) === required);
+}

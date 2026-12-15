@@ -1,0 +1,79 @@
+{
+  "id": "BUG-015",
+  "slug": "the-missing-lights",
+  "target": "cueReady",
+  "title": "The Missing Lights",
+  "company": "Cedar Stage",
+  "category": "Bitmasks",
+  "difficulty": "medium",
+  "severity": "high",
+  "description": "A stage controller skips cues when extra lights are on.",
+  "expectedBehavior": "Return 1 if every required bit is on in active, otherwise 0. Both masks are unsigned 16-bit integers.",
+  "actualBehavior": "Turning on a spare light blocks a valid cue.",
+  "estimatedMinutes": 15,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "cueReady.js",
+      "editable": true,
+      "content": "function cueReady(active, required) {\n  return Number(active === required);\n}"
+    }
+  ],
+  "entrypoint": "cueReady.js",
+  "logs": [
+    "active=7 required=5 ready=0",
+    "active=5 required=5 ready=1"
+  ],
+  "hints": [
+    "Write both masks in binary.",
+    "Keep only bits selected by required before comparing."
+  ],
+  "explanation": "Exact equality rejects extra bits. Bitwise AND isolates the required lights.",
+  "tests": [
+    {
+      "id": "cueReady-1",
+      "title": "Extra light",
+      "args": [
+        7,
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "id": "cueReady-2",
+      "title": "Partial",
+      "args": [
+        1,
+        5
+      ],
+      "expected": 0
+    },
+    {
+      "id": "cueReady-3",
+      "title": "No requirements",
+      "args": [
+        8,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "id": "cueReady-4",
+      "title": "Exact",
+      "args": [
+        5,
+        5
+      ],
+      "expected": 1
+    },
+    {
+      "id": "cueReady-5",
+      "title": "High bit",
+      "args": [
+        65535,
+        32768
+      ],
+      "expected": 1
+    }
+  ]
+}

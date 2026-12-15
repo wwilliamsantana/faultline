@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import { build } from "esbuild";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 
 const runner = await build({
   entryPoints: ["src/features/execution/worker.ts"], bundle: true,
@@ -96,8 +96,9 @@ try {
     assert.equal(result.status, status);
     if (status === "failed") assert.equal(result.cases[0].actual, 149.9);
   }
-  for (let n = 2; n <= 10; n++) {
-    const slug = "bug-" + String(n).padStart(3, "0");
+  for (const file of (await readdir("src/content/challenges")).sort()) {
+    if (!/^bug-\d{3}\.json$/.test(file) || file === "bug-001.json") continue;
+    const slug = file.slice(0, -5);
     const fixture = JSON.parse(await readFile("src/content/challenges/" + slug + ".json", "utf8"));
     const solution = await readFile("tests/fixtures/" + slug + ".js.txt", "utf8");
     for (const [code, expected] of [[fixture.files[0].content, "failed"], [solution, "passed"]]) {

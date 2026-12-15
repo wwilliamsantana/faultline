@@ -1,0 +1,64 @@
+{
+  "id": "BUG-011",
+  "slug": "the-unwanted-retry",
+  "target": "retryCount",
+  "title": "The Unwanted Retry",
+  "company": "Pico Relay",
+  "category": "Defaults",
+  "difficulty": "easy",
+  "severity": "high",
+  "description": "A courier app retries canceled notifications.",
+  "expectedBehavior": "Return the configured retry count. Only null or a missing count defaults to 3.",
+  "actualBehavior": "Disabling retries still schedules three attempts.",
+  "estimatedMinutes": 8,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "retryCount.js",
+      "editable": true,
+      "content": "function retryCount(count) {\n  return count || 3;\n}"
+    }
+  ],
+  "entrypoint": "retryCount.js",
+  "logs": [
+    "count=0 scheduled=3",
+    "count=2 scheduled=2"
+  ],
+  "hints": [
+    "Compare zero with a missing argument.",
+    "Which values cause logical OR to use its fallback?"
+  ],
+  "explanation": "Logical OR discards zero. Nullish coalescing preserves it.",
+  "tests": [
+    {
+      "id": "retryCount-1",
+      "title": "Disabled",
+      "args": [
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "id": "retryCount-2",
+      "title": "Missing",
+      "args": [],
+      "expected": 3
+    },
+    {
+      "id": "retryCount-3",
+      "title": "Null",
+      "args": [
+        null
+      ],
+      "expected": 3
+    },
+    {
+      "id": "retryCount-4",
+      "title": "Custom",
+      "args": [
+        5
+      ],
+      "expected": 5
+    }
+  ]
+}

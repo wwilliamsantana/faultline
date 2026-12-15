@@ -1,0 +1,12 @@
+function reachable(routes, start) {
+  const seen = new Set([start]);
+  const pending = [start];
+  while (pending.length) {
+    for (const next of routes[pending.pop()]) {
+      if (seen.has(next)) continue;
+      seen.add(next);
+      pending.push(next);
+    }
+  }
+  return seen.size - 1;
+}

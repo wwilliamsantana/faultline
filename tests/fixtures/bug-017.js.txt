@@ -1,0 +1,9 @@
+function validTemplate(text) {
+  const stack = [];
+  for (const c of text) {
+    if (c === "(") stack.push(")");
+    else if (c === "[") stack.push("]");
+    else if (stack.pop() !== c) return 0;
+  }
+  return Number(stack.length === 0);
+}

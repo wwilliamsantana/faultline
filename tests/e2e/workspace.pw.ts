@@ -62,7 +62,11 @@ test("investigate the discount incident", async ({ page }) => {
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
-for (const [id, slug] of [["001", "the-missing-discount"], ["010", "the-slow-search"]]) {
+for (const [id, slug, destination] of [
+  ["001", "the-missing-discount", /the-invisible-user$/],
+  ["010", "the-slow-search", /the-unwanted-retry$/],
+  ["020", "the-wasted-tokens", /challenges$/],
+] as const) {
   test("advance after submitting BUG-" + id, async ({ page }) => {
     await page.goto("/challenges/" + slug);
     await page.getByRole("button", { name: "Português do Brasil" }).click();
@@ -93,7 +97,7 @@ for (const [id, slug] of [["001", "the-missing-discount"], ["010", "the-slow-sea
       expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320);
     }
     await advance.click();
-    await expect(page).toHaveURL(id === "001" ? /the-invisible-user$/ : /challenges$/);
+    await expect(page).toHaveURL(destination);
     if (id === "001") await expect(page.getByRole("heading", { name: "O usuário invisível" })).toBeVisible();
   });
 }

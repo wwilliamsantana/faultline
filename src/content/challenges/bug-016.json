@@ -1,0 +1,84 @@
+{
+  "id": "BUG-016",
+  "slug": "the-rewound-tape",
+  "target": "seek",
+  "title": "The Rewound Tape",
+  "company": "Vale Radio",
+  "category": "Buffers",
+  "difficulty": "medium",
+  "severity": "medium",
+  "description": "A radio replay skips clips when rewinding past the first slot.",
+  "expectedBehavior": "Move by a signed integer offset in a circular list of positive size. Return the new zero-based index from a valid start.",
+  "actualBehavior": "Rewinding from slot zero produces a negative index.",
+  "estimatedMinutes": 18,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "seek.js",
+      "editable": true,
+      "content": "function seek(start, offset, size) {\n  return (start + offset) % size;\n}"
+    }
+  ],
+  "entrypoint": "seek.js",
+  "logs": [
+    "start=0 offset=-1 size=5 index=-1",
+    "start=4 offset=1 size=5 index=0"
+  ],
+  "hints": [
+    "Test a full lap plus one step backward.",
+    "Inspect the sign of the remainder for negative inputs."
+  ],
+  "explanation": "JavaScript remainder can be negative. Add the size to a negative remainder to wrap back into range.",
+  "tests": [
+    {
+      "id": "seek-1",
+      "title": "Rewind",
+      "args": [
+        0,
+        -1,
+        5
+      ],
+      "expected": 4
+    },
+    {
+      "id": "seek-2",
+      "title": "Many laps",
+      "args": [
+        1,
+        -11,
+        4
+      ],
+      "expected": 2
+    },
+    {
+      "id": "seek-3",
+      "title": "Forward",
+      "args": [
+        4,
+        1,
+        5
+      ],
+      "expected": 0
+    },
+    {
+      "id": "seek-4",
+      "title": "One clip",
+      "args": [
+        0,
+        -8,
+        1
+      ],
+      "expected": 0
+    },
+    {
+      "id": "seek-5",
+      "title": "No movement",
+      "args": [
+        2,
+        0,
+        4
+      ],
+      "expected": 2
+    }
+  ]
+}

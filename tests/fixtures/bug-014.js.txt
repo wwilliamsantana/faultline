@@ -1,0 +1,8 @@
+function fieldCount(row) {
+  let count = 1, quoted = false;
+  for (const char of row) {
+    if (char === '"') quoted = !quoted;
+    if (char === "," && !quoted) count++;
+  }
+  return count;
+}

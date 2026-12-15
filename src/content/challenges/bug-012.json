@@ -1,0 +1,76 @@
+{
+  "id": "BUG-012",
+  "slug": "the-loudest-clip",
+  "target": "peak",
+  "title": "The Loudest Clip",
+  "company": "Ridge Audio",
+  "category": "Sorting",
+  "difficulty": "easy",
+  "severity": "medium",
+  "description": "An audio dashboard highlights the wrong peak.",
+  "expectedBehavior": "Return the largest integer sample or zero for an empty track.",
+  "actualBehavior": "A peak of 9 outranks 100.",
+  "estimatedMinutes": 10,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "peak.js",
+      "editable": true,
+      "content": "function peak(samples) {\n  return samples.sort().at(-1) ?? 0;\n}"
+    }
+  ],
+  "entrypoint": "peak.js",
+  "logs": [
+    "samples=[9,100] peak=9",
+    "samples=[2,5] peak=5"
+  ],
+  "hints": [
+    "Inspect the order of numbers with different digit counts.",
+    "What does sort compare without a comparator?"
+  ],
+  "explanation": "Default sorting compares strings. A numeric comparator puts the largest sample last.",
+  "tests": [
+    {
+      "id": "peak-1",
+      "title": "Mixed widths",
+      "args": [
+        [
+          9,
+          100
+        ]
+      ],
+      "expected": 100
+    },
+    {
+      "id": "peak-2",
+      "title": "Silence",
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "id": "peak-3",
+      "title": "Negative peaks",
+      "args": [
+        [
+          -2,
+          -7
+        ]
+      ],
+      "expected": -2
+    },
+    {
+      "id": "peak-4",
+      "title": "Tie",
+      "args": [
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

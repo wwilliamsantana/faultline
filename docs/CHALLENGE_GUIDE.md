@@ -4,13 +4,14 @@
    O catálogo valida o contrato em `src/features/challenges/schema.ts`.
    Usar um arquivo editável com uma função global nomeada por `target`.
 2. Escrever ticket, logs simulados, dicas graduais e explicação em inglês.
+   Traduzir o incidente, a categoria e os casos em `src/i18n/incidents.ts`.
    Incluir um caso normal, um limite e uma regressão reproduzível.
 3. Cada caso passa argumentos JSON posicionais. O resultado esperado é um
    número finito, comparado por igualdade exata. Arredondar dinheiro conforme
    o enunciado. Nenhum teste depende do tempo da máquina.
 4. Manter a referência em `tests/fixtures/bug-NNN.js.txt`. Executar
    `npm run test:isolation` e verificar que o original falha por divergência e
-   a referência passa. Atualizar a cobertura do ensaio se ampliar o catálogo.
+   a referência passa. O ensaio descobre os arquivos bug-NNN.json automaticamente.
 
 ## Limites atuais
 

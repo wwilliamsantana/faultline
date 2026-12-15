@@ -29,7 +29,7 @@ A execução será validada nas BH-010 e BH-011.
 ## Entrega pública
 
 A página inicial oferece acesso direto ao primeiro incidente e ao catálogo.
-O catálogo reúne dez incidentes autorais com filtros por dificuldade e categoria.
+O catálogo reúne vinte incidentes autorais com filtros por dificuldade e categoria.
 Cada ticket tem empresa fictícia, severidade, estimativa, evidências, dicas,
 testes e explicação. A interface em inglês e português do Brasil oferece Monaco, painéis ajustáveis
 no desktop e abas em telas estreitas, com foco visível e navegação por teclado.

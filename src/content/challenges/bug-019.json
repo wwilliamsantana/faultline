@@ -1,0 +1,122 @@
+{
+  "id": "BUG-019",
+  "slug": "the-phantom-shuttle",
+  "target": "reachable",
+  "title": "The Phantom Shuttle",
+  "company": "Elm Transit",
+  "category": "Graphs",
+  "difficulty": "hard",
+  "severity": "medium",
+  "description": "A trip planner counts multiple routes to a stop as separate stops.",
+  "expectedBehavior": "Each array lists outgoing stop indices for that stop. Count distinct stops reachable from start over any number of hops, excluding start. Indices are valid and cycles are allowed.",
+  "actualBehavior": "The report repeats shared destinations and misses distant ones.",
+  "estimatedMinutes": 30,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "reachable.js",
+      "editable": true,
+      "content": "function reachable(routes, start) {\n  const first = routes[start];\n  return first.length + first.flatMap(i => routes[i]).length;\n}"
+    }
+  ],
+  "entrypoint": "reachable.js",
+  "logs": [
+    "routes=[[1,2],[3],[3],[]] start=0 count=4",
+    "routes=[[]] start=0 count=0"
+  ],
+  "hints": [
+    "Trace two branches that meet at one stop.",
+    "Mark the origin visited before exploring its neighbors."
+  ],
+  "explanation": "The report counted paths up to two hops. Traverse until no new stops remain, visiting each index once.",
+  "tests": [
+    {
+      "id": "reachable-1",
+      "title": "Convergence",
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            3
+          ],
+          []
+        ],
+        0
+      ],
+      "expected": 3
+    },
+    {
+      "id": "reachable-2",
+      "title": "Cycle",
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            0
+          ],
+          []
+        ],
+        1
+      ],
+      "expected": 2
+    },
+    {
+      "id": "reachable-3",
+      "title": "Isolated",
+      "args": [
+        [
+          []
+        ],
+        0
+      ],
+      "expected": 0
+    },
+    {
+      "id": "reachable-4",
+      "title": "Long route",
+      "args": [
+        [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          []
+        ],
+        0
+      ],
+      "expected": 4
+    },
+    {
+      "id": "reachable-5",
+      "title": "Return to origin",
+      "args": [
+        [
+          [
+            0
+          ]
+        ],
+        0
+      ],
+      "expected": 0
+    }
+  ]
+}

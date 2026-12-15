@@ -1,0 +1,82 @@
+{
+  "id": "BUG-017",
+  "slug": "the-tangled-template",
+  "target": "validTemplate",
+  "title": "The Tangled Template",
+  "company": "Mesa Studio",
+  "category": "Stacks",
+  "difficulty": "medium",
+  "severity": "medium",
+  "description": "The template preview accepts crossed delimiters.",
+  "expectedBehavior": "Given only () and [] characters, return 1 for a balanced, correctly nested string and 0 otherwise. Empty input is valid.",
+  "actualBehavior": "The preview accepts ([)] and fails during export.",
+  "estimatedMinutes": 20,
+  "language": "javascript",
+  "files": [
+    {
+      "path": "validTemplate.js",
+      "editable": true,
+      "content": "function validTemplate(text) {\n  let depth = 0;\n  for (const c of text) {\n    depth += \"([\".includes(c) ? 1 : -1;\n    if (depth < 0) return 0;\n  }\n  return Number(depth === 0);\n}"
+    }
+  ],
+  "entrypoint": "validTemplate.js",
+  "logs": [
+    "input=([)] valid=1",
+    "input=[] valid=1"
+  ],
+  "hints": [
+    "Matching totals do not prove correct order.",
+    "Which opening delimiter must close first?"
+  ],
+  "explanation": "A counter loses type and order. Use a stack to match each closing symbol to the latest opening.",
+  "tests": [
+    {
+      "id": "validTemplate-1",
+      "title": "Crossed",
+      "args": [
+        "([)]"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "validTemplate-2",
+      "title": "Nested",
+      "args": [
+        "[()][]"
+      ],
+      "expected": 1
+    },
+    {
+      "id": "validTemplate-3",
+      "title": "Empty",
+      "args": [
+        ""
+      ],
+      "expected": 1
+    },
+    {
+      "id": "validTemplate-4",
+      "title": "Unclosed",
+      "args": [
+        "(()"
+      ],
+      "expected": 0
+    },
+    {
+      "id": "validTemplate-5",
+      "title": "Early close",
+      "args": [
+        ")("
+      ],
+      "expected": 0
+    },
+    {
+      "id": "validTemplate-6",
+      "title": "Wrong pair",
+      "args": [
+        "(]"
+      ],
+      "expected": 0
+    }
+  ]
+}
